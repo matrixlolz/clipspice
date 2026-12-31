@@ -1,0 +1,35 @@
+{
+  "name": "Confetti Pop",
+  "kind": "overlay",
+  "by": "matrixlolz",
+  "about": "Two bursts of paper confetti shoot up from the corners, spin and flutter down.",
+  "seconds": 3.4,
+  "tags": ["party", "celebrate", "win", "birthday"],
+  "demo": { "backdrop": "ink-drift", "shape": "tall" },
+  "controls": { "amount": { "type": "number", "default": 150, "min": 20, "max": 280, "step": 10, "label": "Pieces" } },
+  "layers": [
+    {
+      "draw": "box",
+      "repeat": "amount",
+      "let": {
+        "side": "mod(i,2)==0 ? -1 : 1",
+        "late": "rand(i,1)*0.14",
+        "age": "max(0,t-late)",
+        "push": "0.55+0.75*rand(i,2)",
+        "turn": "(58+30*rand(i,3))*pi/180",
+        "air": "1-exp(-2.3*age)",
+        "shade": "mod(i,5)"
+      },
+      "when": "t > late",
+      "x": "w/2+side*(w/2+2*u)-side*cos(turn)*push*air*w*1.05+wave(age*1.1+rand(i,4))*2.5*u*age",
+      "y": "h*0.96-sin(turn)*push*air*h*0.98+age*age*(0.075+0.05*rand(i,5))*h",
+      "width": "(1.5+1.5*rand(i,6))*u",
+      "height": "(2.4+1.6*rand(i,7))*u",
+      "radius": "mod(i,7)==0 ? 2*u : 0.2*u",
+      "rotate": "rand(i,8)*360+age*(rand(i,9)-0.5)*420",
+      "scaleY": "0.15+0.85*abs(wave(age*(0.8+rand(i,10))+rand(i,11)))",
+      "fill": "shade==0 ? #ff3b6b : shade==1 ? #ffd23f : shade==2 ? #25d0ff : shade==3 ? #7cff6b : #b06bff",
+      "opacity": "1-leave(0.5)"
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "name": "Viewfinder",
+  "kind": "overlay",
+  "by": "matrixlolz",
+  "about": "Turns the shot into the screen of a filming camera: corners, a blinking red dot, a running clock and a battery.",
+  "seconds": 4,
+  "tags": ["camera", "behind the scenes", "record", "vlog"],
+  "demo": { "backdrop": "golden-hills", "shape": "wide" },
+  "controls": {
+    "color": { "type": "color", "default": "#ffffff", "label": "Lines" },
+    "start": {
+      "type": "number",
+      "default": 754,
+      "min": 0,
+      "max": 3599,
+      "step": 1,
+      "label": "Clock starts at (seconds)"
+    }
+  },
+  "let": { "m": "6*u", "arm": "9*u", "aim": "6*u*(1+0.5*(1-outBack(enter(0.4,0.9))))" },
+  "layers": [
+    {
+      "draw": "group",
+      "opacity": "enter(0.15)*(1-leave(0.15))",
+      "layers": [
+        {
+          "draw": "path",
+          "note": "four corners",
+          "repeat": 4,
+          "let": { "a": "mod(i,2)==0 ? 1 : -1", "b": "i < 2 ? 1 : -1" },
+          "path": "M0 100 L0 0 L100 0",
+          "size": "arm",
+          "x": "a > 0 ? m+arm/2 : w-m-arm/2",
+          "y": "b > 0 ? m+arm/2 : h-m-arm/2",
+          "scaleX": "a",
+          "scaleY": "b",
+          "stroke": "color",
+          "strokeWidth": "0.55*u",
+          "cap": "flat"
+        },
+        {
+          "draw": "path",
+          "note": "focus frame",
+          "repeat": 4,
+          "let": { "a": "mod(i,2)==0 ? 1 : -1", "b": "i < 2 ? 1 : -1" },
+          "path": "M0 40 L0 0 L40 0",
+          "size": "aim",
+          "x": "w/2-a*(aim*1.3)",
+          "y": "h/2-b*(aim*0.9)",
+          "scaleX": "a",
+          "scaleY": "b",
+          "stroke": "t > 1.35 ? #7dff6a : color",
+          "strokeWidth": "0.45*u",
+          "cap": "flat"
+        },
+        {
+          "draw": "circle",
+          "x": "m+3.5*u",
+          "y": "m+5*u",
+          "radius": "1.3*u",
+          "fill": "#ff2020",
+          "opacity": "fract(t) < 0.6 ? 1 : 0.15"
+        },
+        {
+          "draw": "text",
+          "text": "REC  {clock(start+t)}:{fixed(floor(fract(t)*2.4),0)}{fixed(mod(floor(t*24),10),0)}",
+          "font": "Space Mono",
+          "size": "4.2*u",
+          "align": "left",
+          "x": "m+6.5*u",
+          "y": "m+5*u",
+          "width": "0.7*w",
+          "lines": 1,
+          "fill": "color"
+        },
+        {
+          "draw": "box",
+          "x": "w-m-7.6*u",
+          "y": "m+5*u",
+          "width": "8*u",
+          "height": "4*u",
+          "radius": "0.6*u",
+          "stroke": "color",
+          "strokeWidth": "0.4*u"
+        },
+        { "draw": "box", "x": "w-m-3*u", "y": "m+5*u", "width": "0.8*u", "height": "1.8*u", "fill": "color" },
+        {
+          "draw": "box",
+          "repeat": 3,
+          "x": "w-m-10.2*u+i*2.6*u",
+          "y": "m+5*u",
+          "width": "1.9*u",
+          "height": "2.6*u",
+          "fill": "color",
+          "opacity": "i < 2 || fract(t*0.8) < 0.5 ? 1 : 0.2"
+        }
+      ]
+    }
+  ]
+}

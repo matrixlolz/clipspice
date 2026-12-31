@@ -1,0 +1,45 @@
+{
+  "name": "Karaoke Slide",
+  "kind": "caption",
+  "by": "matrixlolz",
+  "about": "A coloured box glides from word to word and always sits behind the one you hear.",
+  "seconds": 3,
+  "tags": ["podcast", "clean", "karaoke", "shorts"],
+  "demo": { "backdrop": "ink-drift", "shape": "tall" },
+  "page": { "words": 5, "letters": 26 },
+  "controls": {
+    "color": { "type": "color", "default": "#ffffff", "label": "Words" },
+    "box": { "type": "color", "default": "#7c3aff", "label": "Box" },
+    "font": { "type": "font", "default": "Poppins Bold", "label": "Font" }
+  },
+  "layers": [
+    {
+      "draw": "box",
+      "x": "say_on_x",
+      "y": "say_on_y",
+      "width": "say_on_w+4.4*u",
+      "height": "13.5*u",
+      "radius": "2.6*u",
+      "fill": "box",
+      "when": "now >= 0",
+      "scale": "mix(0.7,1,outBack(enter(0.2)))",
+      "shadow": { "color": "fade(box,0.6)", "y": "0.8*u", "blur": "4*u" }
+    },
+    {
+      "draw": "text",
+      "as": "say",
+      "text": "{caption}",
+      "font": "font",
+      "size": "10*u",
+      "y": "h*0.7",
+      "width": "0.8*w",
+      "lines": 2,
+      "lineHeight": 1.5,
+      "split": "word",
+      "opacity": "enter(0.12)*(now >= word ? 1 : 0.72)",
+      "dy": "on*-0.5*u*sin(clamp(since/0.18)*pi)",
+      "fill": "color",
+      "shadow": { "color": "fade(#000,0.45)", "y": "0.3*u", "blur": "1*u" }
+    }
+  ]
+}

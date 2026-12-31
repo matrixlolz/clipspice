@@ -1,0 +1,41 @@
+{
+  "name": "Tile Flip",
+  "kind": "transition",
+  "by": "matrixlolz",
+  "about": "The picture turns over in small squares, running from one corner to the other.",
+  "seconds": 1.1,
+  "tags": ["tiles", "design", "tech"],
+  "demo": { "backdrop": "sea-breeze", "backdrop2": "city-lights", "shape": "square" },
+  "let": { "across": "round(clamp(w/(16*u),4,11))", "down": "round(clamp(h/(16*u),4,11))" },
+  "layers": [
+    { "draw": "box", "width": "w", "height": "h", "fill": "#0b0d17" },
+    {
+      "draw": "group",
+      "repeat": "across*down",
+      "let": {
+        "cx": "mod(i,across)",
+        "cy": "floor(i/across)",
+        "wait": "(cx/across+cy/down)*0.25",
+        "k": "inOutCubic(ramp(p,wait,wait+0.5))"
+      },
+      "layers": [
+        {
+          "draw": "frame",
+          "of": "from",
+          "when": "k < 0.5",
+          "crop": ["cx/across", "cy/down", "1/across+0.002", "1/down+0.002"],
+          "scaleX": "max(0.002,cos(k*pi))",
+          "bright": "1+0.5*k"
+        },
+        {
+          "draw": "frame",
+          "of": "to",
+          "when": "k >= 0.5",
+          "crop": ["cx/across", "cy/down", "1/across+0.002", "1/down+0.002"],
+          "scaleX": "max(0.002,-cos(k*pi))",
+          "bright": "1.5-0.5*k"
+        }
+      ]
+    }
+  ]
+}

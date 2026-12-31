@@ -1,0 +1,30 @@
+{
+  "name": "Curtain Rise",
+  "kind": "title",
+  "by": "matrixlolz",
+  "about": "Every line rises out of an invisible slot, letter by letter. Calm, sharp and good for brands.",
+  "seconds": 3,
+  "tags": ["elegant", "clean", "brand", "minimal"],
+  "demo": { "backdrop": "ink-drift", "shape": "wide" },
+  "controls": {
+    "title": { "type": "text", "default": "Made by hand, one frame at a time", "label": "Words" },
+    "color": { "type": "color", "default": "#ffffff", "label": "Colour" },
+    "font": { "type": "font", "default": "DM Serif", "label": "Font" }
+  },
+  "layers": [
+    {
+      "draw": "text",
+      "text": "{title}",
+      "font": "font",
+      "size": "14*u",
+      "width": "0.82*w",
+      "lineHeight": 1.2,
+      "split": "letter",
+      "let": { "k": "outQuart(enter(0.75,line*0.14+i*0.012))", "away": "inQuart(leave(0.4,(n-i)*0.004))" },
+      "dy": "(1-k)*17*u-away*17*u",
+      "rotate": "(1-k)*9",
+      "fill": "color",
+      "clip": { "draw": "box", "y": "py+0.4*u", "width": "w", "height": "ph+6.4*u" }
+    }
+  ]
+}

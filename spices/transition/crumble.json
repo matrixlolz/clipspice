@@ -1,0 +1,31 @@
+{
+  "name": "Crumble",
+  "kind": "transition",
+  "by": "matrixlolz",
+  "about": "The first clip breaks into pieces that tumble away and leave the next one standing.",
+  "seconds": 1.4,
+  "tags": ["shatter", "fun", "gravity"],
+  "demo": { "backdrop": "golden-hills", "backdrop2": "night-drive", "shape": "wide" },
+  "let": { "across": "round(clamp(w/(13*u),5,14))", "down": "round(clamp(h/(13*u),5,14))" },
+  "layers": [
+    { "draw": "frame", "of": "to", "scale": "mix(1.12,1,outCubic(p))" },
+    {
+      "draw": "frame",
+      "of": "from",
+      "repeat": "across*down",
+      "let": {
+        "cx": "mod(i,across)",
+        "cy": "down-1-floor(i/across)",
+        "wait": "(1-cy/down)*0.28+rand(i,1)*0.18",
+        "k": "ramp(p,wait,wait+0.54)"
+      },
+      "crop": ["cx/across", "cy/down", "1/across+0.003", "1/down+0.003"],
+      "dy": "(k*k*1.55-k*0.16)*h",
+      "dx": "(rand(i,2)-0.5)*k*34*u",
+      "rotate": "(rand(i,3)-0.5)*k*320",
+      "scale": "1-0.25*k",
+      "shadow": { "color": "fade(#000,0.6*ramp(k,0,0.1))", "y": "u", "blur": "1.5*u" },
+      "when": "k < 1"
+    }
+  ]
+}

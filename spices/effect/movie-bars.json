@@ -1,0 +1,23 @@
+{
+  "name": "Movie Bars",
+  "kind": "effect",
+  "by": "matrixlolz",
+  "about": "Black bars close in while the camera slowly pushes forward. Instantly feels like a film.",
+  "seconds": 4,
+  "tags": ["cinema", "story", "slow"],
+  "demo": { "backdrop": "city-lights", "shape": "wide" },
+  "controls": { "push": { "type": "number", "default": 0.1, "min": 0, "max": 0.4, "step": 0.02, "label": "Push in" } },
+  "let": { "bar": "(w > h ? 0.11 : 0.16)*h*outCubic(enter(0.7))*(1-inCubic(leave(0.4)))" },
+  "layers": [
+    { "draw": "frame", "of": "clip", "scale": "1+push*inOutSine(p)", "contrast": 1.08, "saturate": 0.88 },
+    {
+      "draw": "box",
+      "width": "w",
+      "height": "h",
+      "fill": { "gradient": "linear", "angle": 90, "stops": [["fade(#0d2b45,0.35)", 0], ["fade(#ff9d5c,0.16)", 1]] },
+      "blend": "soft-light"
+    },
+    { "draw": "box", "y": "bar/2-1", "width": "w", "height": "bar+2", "fill": "#000" },
+    { "draw": "box", "y": "h-bar/2+1", "width": "w", "height": "bar+2", "fill": "#000" }
+  ]
+}

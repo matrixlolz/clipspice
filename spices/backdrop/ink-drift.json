@@ -1,0 +1,31 @@
+{
+  "name": "Ink Drift",
+  "kind": "backdrop",
+  "by": "matrixlolz",
+  "about": "Big soft clouds of colour melt into each other. Quiet enough to put words on top.",
+  "seconds": 8,
+  "tags": ["soft", "gradient", "calm", "loop"],
+  "controls": {
+    "base": { "type": "color", "default": "#10122b", "label": "Base" },
+    "one": { "type": "color", "default": "#5b3df5", "label": "Colour 1" },
+    "two": { "type": "color", "default": "#ff4d8d", "label": "Colour 2" },
+    "three": { "type": "color", "default": "#16c2a3", "label": "Colour 3" }
+  },
+  "layers": [
+    { "draw": "box", "width": "w", "height": "h", "fill": "base" },
+    {
+      "draw": "circle",
+      "repeat": 6,
+      "let": { "tint": "mod(i,3)==0 ? one : mod(i,3)==1 ? two : three" },
+      "x": "w*(0.5+0.42*wave(p+i/n))",
+      "y": "h*(0.5+0.42*wave(p*(mod(i,2)==0 ? 1 : 2)+i*0.23+0.25))",
+      "radius": "max(w,h)*(0.36+0.06*wave(p+i*0.4))",
+      "fill": {
+        "gradient": "radial",
+        "stops": [["fade(tint,0.7)", 0], ["fade(tint,0.35)", 0.5], ["fade(tint,0)", 1]]
+      },
+      "blend": "screen"
+    },
+    { "draw": "grain", "opacity": 0.07 }
+  ]
+}

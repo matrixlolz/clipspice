@@ -1,0 +1,42 @@
+{
+  "name": "Ink Blots",
+  "kind": "transition",
+  "by": "matrixlolz",
+  "about": "Drops of ink land on the first clip and soak through until only the next one is left.",
+  "seconds": 1.3,
+  "tags": ["organic", "ink", "art"],
+  "demo": { "backdrop": "golden-hills", "backdrop2": "ink-drift", "shape": "square" },
+  "layers": [
+    { "draw": "frame", "of": "to" },
+    {
+      "draw": "group",
+      "layers": [
+        { "draw": "frame", "of": "from" },
+        {
+          "draw": "circle",
+          "repeat": 60,
+          "let": {
+            "drop": "mod(i,10)",
+            "wait": "drop*0.05",
+            "k": "outCubic(ramp(p,wait,wait+0.5))",
+            "turn": "rand(i,7)*2*pi",
+            "away": "i < 10 ? 0 : (0.62+0.3*rand(i,8))",
+            "big": "max(w,h)*(0.24+0.1*rand(drop,3))"
+          },
+          "x": "w*(0.12+0.76*rand(drop,1))+cos(turn)*away*big*k",
+          "y": "h*(0.12+0.76*rand(drop,2))+sin(turn)*away*big*k",
+          "radius": "big*k*(i < 10 ? 1 : 0.2+0.25*rand(i,9))",
+          "fill": "#000",
+          "blend": "erase"
+        },
+        {
+          "draw": "circle",
+          "note": "makes sure nothing is left at the end",
+          "radius": "hypot(w,h)*0.6*inCubic(ramp(p,0.55,0.98))",
+          "fill": "#000",
+          "blend": "erase"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "name": "Night Drive",
+  "kind": "backdrop",
+  "by": "matrixlolz",
+  "about": "A striped sun over an endless neon road grid, like the cover of an 80s racing game.",
+  "seconds": 4,
+  "tags": ["retro", "synthwave", "neon", "loop"],
+  "controls": {
+    "sky": { "type": "color", "default": "#1a0b3b", "label": "Sky" },
+    "sun": { "type": "color", "default": "#ff2e88", "label": "Sun" },
+    "grid": { "type": "color", "default": "#22e0ff", "label": "Grid" }
+  },
+  "let": { "horizon": "h*0.58" },
+  "layers": [
+    {
+      "draw": "box",
+      "y": "horizon/2",
+      "width": "w",
+      "height": "horizon",
+      "fill": {
+        "gradient": "linear",
+        "angle": 90,
+        "stops": [["mix(sky,#000,0.55)", 0], ["sky", 0.55], ["mix(sky,sun,0.55)", 1]]
+      }
+    },
+    {
+      "draw": "circle",
+      "note": "stars",
+      "repeat": 70,
+      "x": "rand(i,1)*w",
+      "y": "rand(i,2)*horizon*0.8",
+      "radius": "(0.12+0.22*rand(i,3))*u",
+      "fill": "#fff",
+      "opacity": "0.35+0.55*abs(wave(p+rand(i,4)))"
+    },
+    {
+      "draw": "group",
+      "layers": [
+        {
+          "draw": "circle",
+          "y": "horizon-14*u",
+          "radius": "27*u",
+          "fill": {
+            "gradient": "linear",
+            "angle": 90,
+            "stops": [["#ffd84d", 0.05], ["mix(#ffd84d,sun,0.6)", 0.5], ["sun", 0.85]]
+          }
+        },
+        {
+          "draw": "box",
+          "note": "the stripes slide down the sun",
+          "repeat": 7,
+          "let": { "z": "fract(i/n+p)" },
+          "y": "horizon-20*u+z*34*u",
+          "width": "60*u",
+          "height": "0.4*u+z*3.4*u",
+          "fill": "#000",
+          "blend": "erase"
+        },
+        {
+          "draw": "box",
+          "y": "horizon+30*u",
+          "width": "w",
+          "height": "60*u",
+          "fill": "#000",
+          "blend": "erase"
+        }
+      ],
+      "glow": { "color": "fade(sun,0.7)", "size": "9*u" }
+    },
+    {
+      "draw": "box",
+      "y": "(horizon+h)/2",
+      "width": "w",
+      "height": "h-horizon+2",
+      "fill": {
+        "gradient": "linear",
+        "angle": 90,
+        "stops": [["mix(sky,sun,0.35)", 0], ["mix(sky,#000,0.6)", 0.5], ["mix(sky,#000,0.85)", 1]]
+      }
+    },
+    {
+      "draw": "line",
+      "repeat": 31,
+      "x": "w/2+(i-15)*4*u",
+      "y": "horizon",
+      "x2": "w/2+(i-15)*34*u",
+      "y2": "h",
+      "stroke": "grid",
+      "strokeWidth": "0.3*u",
+      "opacity": 0.75
+    },
+    {
+      "draw": "line",
+      "repeat": 12,
+      "let": { "z": "pow(fract(i/n+p),3)" },
+      "x": 0,
+      "x2": "w",
+      "y": "horizon+z*(h-horizon)",
+      "y2": "horizon+z*(h-horizon)",
+      "stroke": "grid",
+      "strokeWidth": "(0.12+0.5*z)*u",
+      "opacity": "0.25+0.75*z"
+    },
+    {
+      "draw": "line",
+      "x": 0,
+      "x2": "w",
+      "y": "horizon",
+      "y2": "horizon",
+      "stroke": "mix(grid,#fff,0.4)",
+      "strokeWidth": "0.35*u",
+      "glow": { "color": "grid", "size": "3*u", "strength": 2 }
+    }
+  ]
+}

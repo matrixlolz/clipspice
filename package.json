@@ -1,0 +1,22 @@
+{
+  "name": "clipspice",
+  "version": "0.1.0",
+  "description": "Motion graphics that people and AI agents can drop into any video. Every effect is one small JSON file.",
+  "type": "module",
+  "license": "MIT",
+  "author": "matrixlolz",
+  "repository": "github:matrixlolz/clipspice",
+  "homepage": "https://matrixlolz.github.io/clipspice/",
+  "bin": { "clipspice": "bin/clipspice.js" },
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node scripts/serve.js",
+    "check": "node bin/clipspice.js check",
+    "test": "node --test test/*.test.js",
+    "site": "node scripts/build-site.js",
+    "tidy": "node scripts/tidy.js",
+    "reference": "node scripts/reference.js"
+  },
+  "dependencies": { "@napi-rs/canvas": "^1.2.1" },
+  "keywords": ["motion-graphics", "video-editing", "captions", "transitions", "ai-agents", "claude", "claude-code", "ffmpeg", "canvas"]
+}

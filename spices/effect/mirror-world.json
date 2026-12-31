@@ -1,0 +1,32 @@
+{
+  "name": "Mirror World",
+  "kind": "effect",
+  "by": "matrixlolz",
+  "about": "Folds the clip into a slowly breathing mirror pattern, like looking down a kaleidoscope.",
+  "seconds": 4,
+  "tags": ["trippy", "music", "pattern"],
+  "demo": { "backdrop": "night-drive", "shape": "square" },
+  "let": { "left": "0.25+0.22*wave(t/8)", "top": "0.25+0.12*wave(t/11+0.2)" },
+  "layers": [
+    {
+      "draw": "group",
+      "scale": "1.35+0.1*wave(t/6)",
+      "rotate": "8*wave(t/9)",
+      "layers": [
+        {
+          "draw": "frame",
+          "of": "clip",
+          "repeat": 36,
+          "let": { "col": "mod(i,6)", "row": "floor(i/6)" },
+          "crop": ["left", "top", 0.5, 0.5],
+          "x": "(col-2.5)*w/3+w/2",
+          "y": "(row-2.5)*h/3+h/2",
+          "scaleX": "mod(col,2)==0 ? 1 : -1",
+          "scaleY": "mod(row,2)==0 ? 1 : -1",
+          "width": "w/3+1",
+          "height": "h/3+1"
+        }
+      ]
+    }
+  ]
+}

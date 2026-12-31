@@ -1,0 +1,100 @@
+{
+  "name": "Look Here",
+  "kind": "overlay",
+  "by": "matrixlolz",
+  "about": "A hand-drawn arrow draws itself towards a spot, circles it and adds a short note.",
+  "seconds": 3,
+  "tags": ["arrow", "explain", "tutorial", "handmade"],
+  "demo": { "backdrop": "sea-breeze", "shape": "square" },
+  "controls": {
+    "note": { "type": "text", "default": "tiny boat!", "label": "Note" },
+    "color": { "type": "color", "default": "#ff2e2e", "label": "Colour" },
+    "left": {
+      "type": "number",
+      "default": 0.42,
+      "min": 0.05,
+      "max": 0.95,
+      "step": 0.01,
+      "label": "Spot, left to right"
+    },
+    "top": {
+      "type": "number",
+      "default": 0.52,
+      "min": 0.05,
+      "max": 0.95,
+      "step": 0.01,
+      "label": "Spot, top to bottom"
+    }
+  },
+  "let": {
+    "sx": "left*w",
+    "sy": "top*h",
+    "side": "left > 0.5 ? -1 : 1",
+    "up": "top > 0.42 ? -1 : 1",
+    "wob": "floor(t*7)",
+    "k": "inOutCubic(enter(0.45,0.35))"
+  },
+  "layers": [
+    {
+      "draw": "group",
+      "opacity": "1-leave(0.2)",
+      "layers": [
+        {
+          "draw": "path",
+          "note": "the rough circle",
+          "path": "M52 6 C22 4 4 26 6 52 C8 82 34 96 60 92 C88 88 98 62 92 38 C87 16 64 2 34 12",
+          "size": "25*u",
+          "x": "sx",
+          "y": "sy",
+          "rotate": "rand(wob,1)*5",
+          "stroke": "color",
+          "strokeWidth": "1.2*u",
+          "trimEnd": "outCubic(enter(0.5))"
+        },
+        {
+          "draw": "path",
+          "note": "the arrow, drawn from the note to the circle",
+          "path": "M96 4 C70 2 40 14 22 44",
+          "size": "26*u",
+          "x": "sx+side*21*u",
+          "y": "sy+up*17*u",
+          "scaleX": "side",
+          "scaleY": "-up",
+          "rotate": "rand(wob,2)*3",
+          "stroke": "color",
+          "strokeWidth": "1.2*u",
+          "trimEnd": "k"
+        },
+        {
+          "draw": "path",
+          "path": "M18 26 L22 46 L40 37",
+          "size": "26*u",
+          "x": "sx+side*21*u",
+          "y": "sy+up*17*u",
+          "scaleX": "side",
+          "scaleY": "-up",
+          "rotate": "rand(wob,2)*3",
+          "stroke": "color",
+          "strokeWidth": "1.2*u",
+          "trimEnd": "outCubic(enter(0.2,0.75))"
+        },
+        {
+          "draw": "text",
+          "text": "{note}",
+          "font": "Permanent Marker",
+          "size": "8.5*u",
+          "width": "0.5*w",
+          "lines": 2,
+          "x": "clamp(sx+side*36*u,24*u,w-24*u)",
+          "y": "sy+up*35*u",
+          "split": "letter",
+          "scale": "outBack(enter(0.18,0.85+i*0.03))",
+          "rotate": "-3+rand(i,wob)*3",
+          "fill": "color",
+          "stroke": "#ffffff",
+          "strokeWidth": "0.9*u"
+        }
+      ]
+    }
+  ]
+}

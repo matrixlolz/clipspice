@@ -1,0 +1,74 @@
+{
+  "name": "Comic Pow",
+  "kind": "title",
+  "by": "matrixlolz",
+  "about": "A spiky burst jumps up with loud comic lettering inside. For hits, jokes and surprises.",
+  "seconds": 2,
+  "tags": ["comic", "funny", "impact", "gaming"],
+  "demo": { "backdrop": "comic-burst", "shape": "square" },
+  "controls": {
+    "title": { "type": "text", "default": "boom!", "label": "Words" },
+    "color": { "type": "color", "default": "#ffe600", "label": "Letters" },
+    "burst": { "type": "color", "default": "#e8112d", "label": "Burst" }
+  },
+  "let": { "k": "spring(enter(0.75),2.2)*(1-inBack(leave(0.22)))" },
+  "layers": [
+    {
+      "draw": "group",
+      "rotate": "-7+2.2*wave(floor(t*8)/8*1.3)",
+      "scale": "k",
+      "layers": [
+        {
+          "draw": "star",
+          "points": 14,
+          "radius": "max(24*u,boom_w*0.78+4*u)",
+          "inner": "max(17*u,boom_w*0.56+3*u)",
+          "scaleY": 0.8,
+          "dx": "1.5*u",
+          "dy": "1.8*u",
+          "fill": "#141414"
+        },
+        {
+          "draw": "star",
+          "points": 14,
+          "radius": "max(24*u,boom_w*0.78+4*u)",
+          "inner": "max(17*u,boom_w*0.56+3*u)",
+          "scaleY": 0.8,
+          "fill": "#ffffff",
+          "stroke": "#141414",
+          "strokeWidth": "1.1*u"
+        },
+        {
+          "draw": "star",
+          "points": 14,
+          "radius": "max(24*u,boom_w*0.78+4*u)*0.88",
+          "inner": "max(17*u,boom_w*0.56+3*u)*0.86",
+          "scaleY": 0.8,
+          "rotate": 6,
+          "fill": "burst"
+        },
+        {
+          "draw": "text",
+          "as": "boom",
+          "text": "{title}",
+          "case": "upper",
+          "font": "Bangers",
+          "size": "27*u",
+          "width": "0.62*w",
+          "lines": 2,
+          "lineHeight": 0.95,
+          "split": "letter",
+          "dy": "-wave(clamp(t*1.4-i*0.07,0,1)*0.5)*2.4*u",
+          "rotate": "(rand(i,5)-0.5)*9",
+          "fill": {
+            "gradient": "linear",
+            "angle": 90,
+            "stops": [["mix(color,#fff,0.5)", 0], ["color", 0.5], ["mix(color,#ff7a00,0.55)", 1]]
+          },
+          "stroke": "#141414",
+          "strokeWidth": "1.3*u"
+        }
+      ]
+    }
+  ]
+}

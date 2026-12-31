@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{name}}: a {{kind}} on ClipSpice</title>
+<meta name="description" content="{{about}}">
+<meta property="og:title" content="{{name}}, a {{kind}} by @{{by}}">
+<meta property="og:description" content="{{about}}">
+<meta property="og:image" content="https://matrixlolz.github.io/clipspice/posters/{{id}}.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://github.com https://avatars.githubusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="../../icon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script type="module" src="../../spice.js"></script>
+</head>
+<body data-spice="{{id}}">
+<div class="bar"><nav aria-label="Main"><a class="logo" href="../../">ClipSpice</a><span class="links"><a href="../../#shelf">The shelf</a><a href="../../studio.html">Studio</a><a href="https://github.com/matrixlolz/clipspice">GitHub</a></span></nav></div>
+<main>
+  <div class="one">
+    <div class="stage">
+      <canvas id="stage" role="img" aria-label="{{about}}"></canvas>
+      <div class="row"><button type="button" class="small" id="play">Pause</button><div class="chips" id="shapes" role="group" aria-label="Shape"></div></div>
+    </div>
+    <div>
+      <h1>{{name}}</h1>
+      <p class="maker"><img src="https://github.com/{{by}}.png?size=80" width="40" height="40" alt="" loading="lazy"><span>A {{kind}} by <a href="https://github.com/{{by}}">@{{by}}</a>{{after}}</span></p>
+      <p class="lead">{{about}}</p>
+      <div id="controls"></div>
+      <h2>Use it</h2>
+      <pre><code id="command"></code></pre>
+      <div class="row" id="copies"></div>
+      <details><summary>How it is made</summary><pre><code id="source"></code></pre></details>
+      <p class="actions"><a class="button" href="../../studio.html?from={{id}}">Change it in the studio</a></p>
+    </div>
+  </div>
+  <h2 id="more-title">More like this</h2>
+  <div class="grid" id="more"></div>
+</main>
+<footer><p>Open source under the MIT licence. Built with Claude Code by <a href="https://github.com/matrixlolz">matrixlolz</a> and everyone whose name is on a jar.</p></footer>
+</body>
+</html>

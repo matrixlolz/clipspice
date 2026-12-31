@@ -1,0 +1,25 @@
+{
+  "name": "Iris Pop",
+  "kind": "transition",
+  "by": "matrixlolz",
+  "about": "A circle bursts open from the middle with three bright rings running ahead of it.",
+  "seconds": 0.8,
+  "tags": ["playful", "circle", "cartoon"],
+  "demo": { "backdrop": "comic-burst", "backdrop2": "sea-breeze", "shape": "square" },
+  "let": { "reach": "hypot(w,h)*0.55" },
+  "layers": [
+    { "draw": "frame", "of": "from" },
+    {
+      "draw": "circle",
+      "repeat": 3,
+      "let": { "k": "inOutCubic(ramp(p,i*0.07,0.72+i*0.07))" },
+      "radius": "k*reach",
+      "fill": "i==0 ? #ffd23f : i==1 ? #ff5470 : #2b2d6e"
+    },
+    {
+      "draw": "frame",
+      "of": "to",
+      "clip": { "draw": "circle", "radius": "inOutCubic(ramp(p,0.24,1))*reach" }
+    }
+  ]
+}

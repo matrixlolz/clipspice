@@ -1,0 +1,77 @@
+{
+  "name": "Pixel Quest",
+  "kind": "title",
+  "by": "matrixlolz",
+  "about": "An old game box opens and tells you something, one blocky letter after the other, with an arrow to go on.",
+  "seconds": 3.4,
+  "tags": ["game", "pixel", "retro", "dialog"],
+  "demo": { "backdrop": "sea-breeze", "shape": "wide" },
+  "controls": {
+    "title": { "type": "text", "default": "You found the secret level! Go in?", "label": "Words" },
+    "name": { "type": "text", "default": "GUIDE", "label": "Who talks" },
+    "box": { "type": "color", "default": "#1b2a6b", "label": "Box" }
+  },
+  "let": {
+    "k": "floor(outCubic(enter(0.3))*6)/6*(1-floor(leave(0.2)*4)/4)",
+    "tall": "30*u",
+    "wide": "min(0.9*w,150*u)",
+    "cy": "h-tall/2-6*u"
+  },
+  "layers": [
+    {
+      "draw": "box",
+      "y": "cy",
+      "width": "wide*k",
+      "height": "tall",
+      "fill": "box",
+      "stroke": "#ffffff",
+      "strokeWidth": "0.9*u",
+      "radius": "1.2*u",
+      "shadow": { "color": "fade(#000,0.35)", "y": "1.2*u", "blur": 0 }
+    },
+    {
+      "draw": "group",
+      "when": "k >= 1",
+      "layers": [
+        {
+          "draw": "text",
+          "text": "{name}",
+          "font": "Press Start 2P",
+          "size": "3.4*u",
+          "align": "left",
+          "x": "w/2-wide/2+5*u",
+          "y": "cy-tall/2",
+          "width": "0.5*w",
+          "lines": 1,
+          "fill": "#ffe45c",
+          "plate": { "fill": "box", "padX": "1.6*u", "padY": "1.4*u", "radius": 0 }
+        },
+        {
+          "draw": "text",
+          "text": "{title}",
+          "font": "Press Start 2P",
+          "size": "4.6*u",
+          "align": "left",
+          "valign": "top",
+          "x": "w/2-wide/2+5*u",
+          "y": "cy-tall/2+6.4*u",
+          "width": "wide-12*u",
+          "height": "tall-11*u",
+          "lineHeight": 1.75,
+          "split": "letter",
+          "when": "i < (t-0.4)*26",
+          "fill": "#ffffff"
+        },
+        {
+          "draw": "path",
+          "path": "M10 25 L90 25 L50 85 Z",
+          "x": "w/2+wide/2-5*u",
+          "y": "cy+tall/2-4*u+floor(t*3-2*floor(t*1.5))*0.7*u",
+          "size": "3.4*u",
+          "when": "t > 1.7",
+          "fill": "#ffffff"
+        }
+      ]
+    }
+  ]
+}

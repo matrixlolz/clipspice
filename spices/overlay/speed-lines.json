@@ -1,0 +1,36 @@
+{
+  "name": "Speed Lines",
+  "kind": "overlay",
+  "by": "matrixlolz",
+  "about": "Hand-drawn action lines rush in from the edges, as in a comic when things get serious.",
+  "seconds": 1.6,
+  "tags": ["anime", "action", "focus", "comic"],
+  "demo": { "backdrop": "golden-hills", "shape": "square" },
+  "controls": {
+    "color": { "type": "color", "default": "#ffffff", "label": "Colour" },
+    "open": {
+      "type": "number",
+      "default": 0.42,
+      "min": 0.15,
+      "max": 0.8,
+      "step": 0.01,
+      "label": "Free space in the middle"
+    }
+  },
+  "let": { "tick": "floor(t*12)", "reach": "hypot(w,h)*0.56" },
+  "layers": [
+    {
+      "draw": "path",
+      "repeat": 90,
+      "let": { "turn": "(i+rand(i,tick)*0.9)/n*2*pi", "start": "open+0.34*rand(i,tick,2)", "long": "1.15-start" },
+      "path": "M0 50 L100 41 L100 59 Z",
+      "size": "long*reach",
+      "scaleY": "(0.25+0.9*rand(i,tick,3))*0.34",
+      "x": "w/2+cos(turn)*(start+long/2)*reach",
+      "y": "h/2+sin(turn)*(start+long/2)*reach",
+      "rotate": "turn*180/pi",
+      "fill": "color",
+      "opacity": "enter(0.1)*(1-leave(0.15))"
+    }
+  ]
+}

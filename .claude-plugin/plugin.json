@@ -1,0 +1,10 @@
+{
+  "name": "clipspice",
+  "version": "0.1.0",
+  "description": "Cut videos and add animated titles, captions, transitions and effects from an open shelf of 50+ pieces.",
+  "author": { "name": "matrixlolz", "url": "https://github.com/matrixlolz" },
+  "homepage": "https://matrixlolz.github.io/clipspice/",
+  "repository": "https://github.com/matrixlolz/clipspice",
+  "license": "MIT",
+  "keywords": ["video", "motion-graphics", "captions", "transitions", "ffmpeg"]
+}

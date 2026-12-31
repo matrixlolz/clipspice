@@ -1,0 +1,51 @@
+{
+  "name": "Typewriter",
+  "kind": "title",
+  "by": "matrixlolz",
+  "about": "Letters appear one at a time behind a blinking block cursor, as if someone was typing live.",
+  "seconds": 3.4,
+  "tags": ["code", "tech", "story", "typing"],
+  "demo": { "backdrop": "warp-speed", "shape": "wide" },
+  "controls": {
+    "title": { "type": "text", "default": "It started with one line of code", "label": "Words" },
+    "color": { "type": "color", "default": "#eafff2", "label": "Letters" },
+    "cursor": { "type": "color", "default": "#39ff88", "label": "Cursor" },
+    "speed": { "type": "number", "default": 18, "min": 4, "max": 40, "step": 1, "label": "Letters each second" }
+  },
+  "let": { "rate": "max(speed,34/max(0.4,d-1))", "typed": "floor(max(0,t-0.25)*rate)" },
+  "layers": [
+    {
+      "draw": "group",
+      "opacity": "1-leave(0.25)",
+      "layers": [
+        {
+          "draw": "text",
+          "text": "{title}",
+          "font": "Space Mono",
+          "size": "9*u",
+          "width": "0.84*w",
+          "lineHeight": 1.35,
+          "split": "letter",
+          "when": "i < typed",
+          "fill": "color",
+          "glow": { "color": "fade(cursor,0.6)", "size": "1.6*u" }
+        },
+        {
+          "draw": "text",
+          "note": "the cursor sits after the last letter and blinks when nobody types",
+          "text": "{title}",
+          "font": "Space Mono",
+          "size": "9*u",
+          "width": "0.84*w",
+          "lineHeight": 1.35,
+          "split": "letter",
+          "when": "i == clamp(typed-1,0,n-1) && (typed < n || fract(t*1.6) < 0.55)",
+          "dx": "typed > 0 ? pw : 0",
+          "opacity": 0.999,
+          "fill": "fade(#fff,0)",
+          "plate": { "fill": "cursor", "padX": "0", "padY": "1.6*u", "radius": "0.4*u", "scaleX": 0.9 }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "name": "City Lights",
+  "kind": "backdrop",
+  "by": "matrixlolz",
+  "about": "A sleeping city at night. Windows switch on and off and the moon hangs behind the towers.",
+  "seconds": 6,
+  "tags": ["night", "city", "calm", "loop"],
+  "controls": {
+    "sky": { "type": "color", "default": "#14204a", "label": "Sky" },
+    "lights": { "type": "color", "default": "#ffd27a", "label": "Windows" }
+  },
+  "layers": [
+    {
+      "draw": "box",
+      "width": "w",
+      "height": "h",
+      "fill": {
+        "gradient": "linear",
+        "angle": 90,
+        "stops": [["mix(sky,#000,0.6)", 0], ["sky", 0.5], ["mix(sky,#ff7ab8,0.45)", 1]]
+      }
+    },
+    {
+      "draw": "circle",
+      "repeat": 50,
+      "x": "rand(i,1)*w",
+      "y": "rand(i,2)*h*0.55",
+      "radius": "(0.1+0.2*rand(i,3))*u",
+      "fill": "#fff",
+      "opacity": "0.3+0.5*abs(wave(p+rand(i,4)))"
+    },
+    {
+      "draw": "circle",
+      "x": "w*0.72",
+      "y": "h*0.26",
+      "radius": "9*u",
+      "fill": "#fdf3d8",
+      "glow": { "color": "fade(#fdf3d8,0.8)", "size": "12*u" }
+    },
+    {
+      "draw": "circle",
+      "x": "w*0.72-2.6*u",
+      "y": "h*0.26-2*u",
+      "radius": "2.1*u",
+      "fill": "fade(#d9c9a0,0.55)"
+    },
+    {
+      "draw": "circle",
+      "x": "w*0.72+3*u",
+      "y": "h*0.26+2.4*u",
+      "radius": "1.5*u",
+      "fill": "fade(#d9c9a0,0.5)"
+    },
+    {
+      "draw": "box",
+      "note": "far towers",
+      "repeat": 22,
+      "let": { "tall": "(16+34*rand(i,5))*u" },
+      "x": "(i+0.5)/n*w",
+      "y": "h-(tall+12*u)/2",
+      "width": "w/n+1",
+      "height": "tall+12*u",
+      "fill": "mix(sky,#0a0f28,0.35)"
+    },
+    {
+      "draw": "group",
+      "note": "near towers with windows",
+      "repeat": 9,
+      "let": { "col": "i", "wide": "w/n*0.92", "tall": "(22+34*rand(i,8))*u", "left": "(i+0.5)/n*w" },
+      "layers": [
+        {
+          "draw": "box",
+          "x": "left",
+          "y": "h-tall/2",
+          "width": "wide",
+          "height": "tall+2",
+          "fill": "mix(sky,#04060f,0.82)"
+        },
+        {
+          "draw": "box",
+          "repeat": "floor(tall/(4.4*u))*3",
+          "let": { "row": "floor(i/3)", "seed": "rand(i,col,3)" },
+          "when": "seed > 0.42",
+          "x": "left+(mod(i,3)-1)*wide*0.28",
+          "y": "h-tall+(row+0.9)*4.4*u",
+          "width": "wide*0.15",
+          "height": "2.1*u",
+          "fill": "mix(lights,#fff,rand(i,col,9)*0.4)",
+          "opacity": "0.25+0.75*smooth(wave(p+rand(i,col,4)),-0.75,-0.55)"
+        }
+      ]
+    }
+  ]
+}

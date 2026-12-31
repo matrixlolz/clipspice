@@ -1,0 +1,47 @@
+{
+  "name": "Comic Burst",
+  "kind": "backdrop",
+  "by": "matrixlolz",
+  "about": "Spinning sun rays with printed dots in the corners, ready for a loud comic book moment.",
+  "seconds": 6,
+  "tags": ["comic", "pop art", "loud", "loop"],
+  "controls": {
+    "light": { "type": "color", "default": "#ffd400", "label": "Rays" },
+    "dark": { "type": "color", "default": "#ff8a00", "label": "Between" },
+    "dots": { "type": "color", "default": "#e0162b", "label": "Dots" }
+  },
+  "layers": [
+    { "draw": "box", "width": "w", "height": "h", "fill": "dark" },
+    {
+      "draw": "path",
+      "note": "each ray is a long triangle",
+      "repeat": 16,
+      "path": "M50 50 L43 0 L57 0 Z",
+      "size": "hypot(w,h)*1.5",
+      "rotate": "(i+p*2)*360/n",
+      "fill": "light"
+    },
+    {
+      "draw": "circle",
+      "radius": "max(w,h)*0.5",
+      "fill": { "gradient": "radial", "stops": [["fade(#fff,0.85)", 0], ["fade(#fff,0)", 0.8]] },
+      "opacity": "0.75+0.25*wave(p*3)"
+    },
+    {
+      "draw": "circle",
+      "note": "printed dots that grow towards the corners",
+      "repeat": 300,
+      "let": {
+        "across": "max(6,round(sqrt(n*w/h)))",
+        "gap": "w/across",
+        "cx": "(mod(i,across)+0.5+0.5*mod(floor(i/across),2))*gap",
+        "cy": "(floor(i/across)+0.5)*gap",
+        "far": "hypot((cx-w/2)/w,(cy-h/2)/h)"
+      },
+      "x": "cx",
+      "y": "cy",
+      "radius": "gap*0.62*ramp(far+0.02*wave(p*2+far),0.36,0.72)",
+      "fill": "dots"
+    }
+  ]
+}

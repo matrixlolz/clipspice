@@ -1,0 +1,35 @@
+{
+  "name": "Ribbon Wipe",
+  "kind": "transition",
+  "by": "matrixlolz",
+  "about": "Four slanted ribbons of colour sweep across and pull the next clip in behind them.",
+  "seconds": 1,
+  "tags": ["colourful", "promo", "bold"],
+  "demo": { "backdrop": "city-lights", "backdrop2": "sea-breeze", "shape": "wide" },
+  "let": { "long": "w*1.9" },
+  "layers": [
+    { "draw": "frame", "of": "from", "dx": "-inOutCubic(p)*8*u", "edges": "mirror" },
+    {
+      "draw": "path",
+      "note": "slanted ribbons",
+      "repeat": 4,
+      "let": { "k": "inOutQuart(ramp(p,i*0.075,0.7+i*0.075))" },
+      "path": "M20 0 L100 0 L80 100 L0 100 Z",
+      "size": "h",
+      "scaleX": "long/h",
+      "x": "mix(-long/2,w/2,k)",
+      "fill": "i==0 ? #ffcf33 : i==1 ? #ff5a5f : i==2 ? #8b3dff : #12b5cb"
+    },
+    {
+      "draw": "frame",
+      "of": "to",
+      "clip": {
+        "draw": "path",
+        "path": "M20 0 L100 0 L80 100 L0 100 Z",
+        "size": "h",
+        "scaleX": "long/h",
+        "x": "mix(-long/2,w/2,inOutQuart(ramp(p,0.3,1)))"
+      }
+    }
+  ]
+}

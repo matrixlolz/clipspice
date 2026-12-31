@@ -1,0 +1,34 @@
+{
+  "name": "Zoom Through",
+  "kind": "transition",
+  "by": "matrixlolz",
+  "about": "You dive straight into the first clip and land in the second one.",
+  "seconds": 0.7,
+  "tags": ["fast", "zoom", "energy"],
+  "demo": { "backdrop": "sea-breeze", "backdrop2": "night-drive", "shape": "wide" },
+  "layers": [
+    {
+      "draw": "frame",
+      "of": "to",
+      "repeat": 6,
+      "let": { "k": "outCubic(ramp(p,0.35,1))" },
+      "scale": "mix(0.55,1,k)*(1+(1-k)*0.05*i)",
+      "opacity": "1/(i+1)",
+      "edges": "mirror"
+    },
+    {
+      "draw": "group",
+      "opacity": "1-smooth(p,0.35,0.6)",
+      "layers": [
+        {
+          "draw": "frame",
+          "of": "from",
+          "repeat": 8,
+          "let": { "k": "inCubic(ramp(p,0,0.62))" },
+          "scale": "mix(1,3.2,k)*(1+k*0.05*i)",
+          "opacity": "1/(i+1)"
+        }
+      ]
+    }
+  ]
+}

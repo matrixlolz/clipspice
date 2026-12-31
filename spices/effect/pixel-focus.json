@@ -1,0 +1,14 @@
+{
+  "name": "Pixel Focus",
+  "kind": "effect",
+  "by": "matrixlolz",
+  "about": "Starts as big square pixels and sharpens step by step until you see what it is.",
+  "seconds": 2,
+  "tags": ["pixel", "reveal", "game"],
+  "demo": { "backdrop": "sea-breeze", "shape": "square" },
+  "controls": {
+    "time": { "type": "number", "default": 1.2, "min": 0.3, "max": 5, "step": 0.1, "label": "Seconds to sharpen" }
+  },
+  "let": { "level": "floor(ramp(t,0,time)*7)" },
+  "layers": [{ "draw": "frame", "of": "clip", "pixels": "level >= 7 ? 0 : 12*u/pow(1.62,level)" }]
+}

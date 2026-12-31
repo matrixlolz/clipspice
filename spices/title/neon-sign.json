@@ -1,0 +1,33 @@
+{
+  "name": "Neon Sign",
+  "kind": "title",
+  "by": "matrixlolz",
+  "about": "Glass tubes flicker, catch and then hum with light. One letter never quite works.",
+  "seconds": 3.2,
+  "tags": ["neon", "night", "retro", "glow"],
+  "demo": { "backdrop": "city-lights", "shape": "wide" },
+  "controls": {
+    "title": { "type": "text", "default": "open late", "label": "Words" },
+    "tube": { "type": "color", "default": "#ff3fa4", "label": "Light" }
+  },
+  "layers": [
+    {
+      "draw": "text",
+      "text": "{title}",
+      "font": "Monoton",
+      "size": "22*u",
+      "width": "0.9*w",
+      "lines": 2,
+      "split": "letter",
+      "let": {
+        "start": "0.15+rand(i,3)*0.55",
+        "lit": "t < start ? 0 : t < start+0.35 ? (rand(floor(t*11),i) > 0.5 ? 0.75 : 0.25) : 1",
+        "weak": "i == round(n*0.62) && t > 1.2 ? 0.72+0.28*noise(t*7,2) : 1",
+        "power": "lit*weak*(1-leave(0.25))"
+      },
+      "fill": "mix(mix(tube,#000,0.72),mix(tube,#fff,0.82),power)",
+      "glow": { "color": "fade(tube,power)", "size": "4.5*u", "strength": "power > 0.3 ? 3 : 0" },
+      "opacity": "0.3+0.7*power"
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "name": "Follow Tap",
+  "kind": "overlay",
+  "by": "matrixlolz",
+  "about": "A button pops up, a pointer comes along and presses it, and it changes colour with a small burst.",
+  "seconds": 3.4,
+  "tags": ["button", "social", "call to action", "follow"],
+  "demo": { "backdrop": "sea-breeze", "shape": "tall" },
+  "controls": {
+    "before": { "type": "text", "default": "Follow", "label": "Before" },
+    "after": { "type": "text", "default": "Following", "label": "After" },
+    "color": { "type": "color", "default": "#ff2d55", "label": "Colour" },
+    "high": { "type": "number", "default": 0.78, "min": 0.1, "max": 0.92, "step": 0.01, "label": "Up or down" }
+  },
+  "let": {
+    "y0": "h*high",
+    "tap": "1.35",
+    "done": "t > tap+0.08",
+    "press": "max(0,1-abs(t-tap-0.05)/0.13)",
+    "show": "spring(enter(0.7),2)*(1-inBack(leave(0.25)))",
+    "wide": "(done ? after_w : before_w)+16*u",
+    "come": "inOutCubic(ramp(t,0.55,tap))",
+    "go": "inCubic(ramp(t,tap+0.35,tap+0.9))"
+  },
+  "layers": [
+    {
+      "draw": "text",
+      "as": "before",
+      "text": "{before}",
+      "font": "Poppins Bold",
+      "size": "8*u",
+      "lines": 1,
+      "width": "0.6*w",
+      "when": "0",
+      "fill": "#fff"
+    },
+    {
+      "draw": "text",
+      "as": "after",
+      "text": "{after}",
+      "font": "Poppins Bold",
+      "size": "8*u",
+      "lines": 1,
+      "width": "0.6*w",
+      "when": "0",
+      "fill": "#fff"
+    },
+    {
+      "draw": "line",
+      "note": "little burst when it is pressed",
+      "repeat": 12,
+      "let": { "k": "outCubic(ramp(t,tap+0.08,tap+0.5))", "turn": "i/n*2*pi" },
+      "when": "k > 0 && k < 1",
+      "x": "w/2+cos(turn)*(wide*0.42+k*13*u)",
+      "y": "y0+sin(turn)*(7*u+k*11*u)",
+      "x2": "w/2+cos(turn)*(wide*0.42+(k*0.7+0.3)*16*u)",
+      "y2": "y0+sin(turn)*(7*u+(k*0.7+0.3)*14*u)",
+      "stroke": "mod(i,2)==0 ? color : #ffffff",
+      "strokeWidth": "0.9*u*(1-k)"
+    },
+    {
+      "draw": "group",
+      "y": "y0",
+      "scale": "show*(1-0.09*press)",
+      "layers": [
+        {
+          "draw": "box",
+          "y": "y0",
+          "width": "wide",
+          "height": "16*u",
+          "radius": "8*u",
+          "fill": "done ? #ffffff : color",
+          "shadow": { "color": "fade(#000,0.35)", "y": "1.2*u", "blur": "3.5*u" }
+        },
+        {
+          "draw": "text",
+          "text": "{before}",
+          "when": "!done",
+          "font": "Poppins Bold",
+          "size": "8*u",
+          "y": "y0",
+          "lines": 1,
+          "width": "0.6*w",
+          "fill": "#ffffff"
+        },
+        {
+          "draw": "text",
+          "text": "{after}",
+          "when": "done",
+          "font": "Poppins Bold",
+          "size": "8*u",
+          "y": "y0",
+          "lines": 1,
+          "width": "0.6*w",
+          "fill": "#20222c"
+        }
+      ]
+    },
+    {
+      "draw": "path",
+      "note": "the pointer",
+      "path": "M30 6 L30 78 L47 62 L58 90 L70 85 L59 58 L82 57 Z",
+      "size": "13*u*(1-0.14*press)",
+      "x": "mix(w*0.95,w/2+wide*0.24,come)+go*50*u",
+      "y": "mix(y0+40*u,y0+6*u,come)+go*30*u",
+      "opacity": "ramp(t,0.5,0.7)*(1-go)",
+      "fill": "#ffffff",
+      "stroke": "#15161d",
+      "strokeWidth": "0.7*u",
+      "shadow": { "color": "fade(#000,0.35)", "y": "0.6*u", "blur": "1.4*u" }
+    }
+  ]
+}

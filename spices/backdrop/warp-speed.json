@@ -1,0 +1,40 @@
+{
+  "name": "Warp Speed",
+  "kind": "backdrop",
+  "by": "matrixlolz",
+  "about": "Stars stretch into lines as you fly between them. Good behind numbers and countdowns.",
+  "seconds": 3,
+  "tags": ["space", "fast", "energy", "loop"],
+  "controls": {
+    "space": { "type": "color", "default": "#05060f", "label": "Space" },
+    "stars": { "type": "color", "default": "#bfe3ff", "label": "Stars" },
+    "speed": { "type": "number", "default": 2, "min": 1, "max": 4, "step": 1, "label": "Speed" }
+  },
+  "layers": [
+    {
+      "draw": "box",
+      "width": "w",
+      "height": "h",
+      "fill": { "gradient": "radial", "stops": [["mix(space,#2b3f9e,0.55)", 0], ["space", 0.9]] }
+    },
+    {
+      "draw": "line",
+      "repeat": 220,
+      "let": {
+        "turn": "rand(i,1)*2*pi",
+        "z": "fract(rand(i,2)+p*round(speed))",
+        "near": "pow(z,2.6)",
+        "reach": "hypot(w,h)*0.62",
+        "a": "(0.02+near)*reach",
+        "b": "(0.02+near*(1+0.28*speed*z))*reach"
+      },
+      "x": "w/2+cos(turn)*a",
+      "y": "h/2+sin(turn)*a",
+      "x2": "w/2+cos(turn)*b",
+      "y2": "h/2+sin(turn)*b",
+      "stroke": "mix(stars,#fff,rand(i,4))",
+      "strokeWidth": "(0.08+0.55*z*z)*u",
+      "opacity": "ramp(z,0,0.25)*(1-ramp(z,0.93,1))"
+    }
+  ]
+}

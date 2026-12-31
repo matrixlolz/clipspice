@@ -1,0 +1,21 @@
+{
+  "name": "Venetian",
+  "kind": "transition",
+  "by": "matrixlolz",
+  "about": "The next clip slides in as tall strips, one from above, one from below.",
+  "seconds": 0.9,
+  "tags": ["clean", "strips", "design"],
+  "demo": { "backdrop": "night-drive", "backdrop2": "golden-hills", "shape": "wide" },
+  "layers": [
+    { "draw": "frame", "of": "from", "scale": "1+0.08*inOutCubic(p)", "bright": "1-0.35*p" },
+    {
+      "draw": "frame",
+      "of": "to",
+      "repeat": "round(clamp(w/(14*u),5,12))",
+      "let": { "k": "outExpo(ramp(p,i/n*0.45,i/n*0.45+0.55))" },
+      "crop": ["i/n", 0, "1/n+0.002", 1],
+      "dy": "(1-k)*(mod(i,2)==0 ? -1 : 1)*h*1.02",
+      "shadow": { "color": "fade(#000,0.5*(1-k))", "y": 0, "blur": "2*u" }
+    }
+  ]
+}

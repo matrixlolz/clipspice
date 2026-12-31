@@ -1,0 +1,8 @@
+{
+  "name": "clipspice",
+  "owner": { "name": "matrixlolz", "url": "https://github.com/matrixlolz" },
+  "metadata": { "description": "Motion graphics that Claude can drop into any video." },
+  "plugins": [
+    { "name": "clipspice", "source": "./", "description": "Cut videos and add animated titles, captions, transitions and effects.", "category": "media" }
+  ]
+}

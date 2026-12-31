@@ -1,0 +1,36 @@
+{
+  "name": "Card Swap",
+  "kind": "transition",
+  "by": "matrixlolz",
+  "about": "The clip shrinks into a card, slides out of the way and the next card takes its place.",
+  "seconds": 1.1,
+  "tags": ["clean", "app", "product"],
+  "demo": { "backdrop": "night-drive", "backdrop2": "sea-breeze", "shape": "wide" },
+  "controls": { "table": { "type": "color", "default": "#14151f", "label": "Behind" } },
+  "let": {
+    "small": "1-0.26*inOutCubic(ramp(p,0,0.35))+0.26*inOutCubic(ramp(p,0.65,1))",
+    "slide": "inOutQuart(ramp(p,0.14,0.86))",
+    "corner": "(1-small)*14*u"
+  },
+  "layers": [
+    { "draw": "box", "width": "w", "height": "h", "fill": "table" },
+    {
+      "draw": "frame",
+      "of": "from",
+      "scale": "small",
+      "dx": "-slide*w*1.02",
+      "rotate": "-slide*5",
+      "radius": "corner",
+      "shadow": { "color": "fade(#000,0.6)", "y": "2*u", "blur": "5*u" }
+    },
+    {
+      "draw": "frame",
+      "of": "to",
+      "scale": "small",
+      "dx": "(1-slide)*w*1.02",
+      "rotate": "(1-slide)*5",
+      "radius": "corner",
+      "shadow": { "color": "fade(#000,0.6)", "y": "2*u", "blur": "5*u" }
+    }
+  ]
+}

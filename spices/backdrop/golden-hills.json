@@ -1,0 +1,83 @@
+{
+  "name": "Golden Hills",
+  "kind": "backdrop",
+  "by": "matrixlolz",
+  "about": "Warm evening light over soft layers of hills, with a slow sun and a few birds passing by.",
+  "seconds": 8,
+  "tags": ["nature", "warm", "calm", "loop"],
+  "controls": {
+    "light": { "type": "color", "default": "#ffb347", "label": "Light" },
+    "hills": { "type": "color", "default": "#5b2a5e", "label": "Hills" }
+  },
+  "layers": [
+    {
+      "draw": "box",
+      "width": "w",
+      "height": "h",
+      "fill": {
+        "gradient": "linear",
+        "angle": 90,
+        "stops": [["mix(light,#ff5e62,0.55)", 0], ["light", 0.45], ["mix(light,#fff,0.55)", 0.75]]
+      }
+    },
+    {
+      "draw": "circle",
+      "x": "w*0.38",
+      "y": "h*0.42+wave(p)*1.5*u",
+      "radius": "15*u",
+      "fill": "mix(light,#fff,0.82)",
+      "glow": { "color": "fade(#fff3c4,0.9)", "size": "20*u", "strength": 2 }
+    },
+    {
+      "draw": "box",
+      "note": "thin clouds",
+      "repeat": 6,
+      "x": "fract(rand(i,1)+p)*(w+90*u)-45*u",
+      "y": "h*(0.12+0.3*rand(i,2))",
+      "width": "(28+36*rand(i,3))*u",
+      "height": "1.5*u",
+      "radius": "u",
+      "fill": "#fff",
+      "opacity": 0.28,
+      "blur": "0.5*u"
+    },
+    {
+      "draw": "path",
+      "note": "birds",
+      "repeat": 5,
+      "path": "M0 40 Q25 20 50 50 Q75 20 100 40",
+      "x": "fract(p+0.05*i)*(w+40*u)-20*u",
+      "y": "h*0.24+(rand(i,6)*9+wave(p*3+i/3))*u",
+      "size": "(3+1.6*rand(i,7))*u",
+      "scaleY": "0.75+0.45*wave(p*16+rand(i,8))",
+      "stroke": "mix(hills,#000,0.35)",
+      "strokeWidth": "0.42*u"
+    },
+    {
+      "draw": "group",
+      "note": "four rows of hills, far to near",
+      "repeat": 4,
+      "let": { "row": "i" },
+      "layers": [
+        {
+          "draw": "circle",
+          "repeat": 7,
+          "let": { "wide": "(0.2+0.06*row)*w+10*u" },
+          "x": "(i-0.5)/5.5*w+wave(row*0.37+i*0.61)*9*u+wave(p)*(row+1)*0.8*u",
+          "y": "h*(0.62+0.115*row)+wide*0.42",
+          "radius": "wide",
+          "radiusY": "wide*(0.44+0.16*rand(i,row,5))",
+          "fill": "mix(mix(light,hills,0.45+0.18*row),#1b0a2a,0.13*row)"
+        },
+        {
+          "draw": "box",
+          "y": "h*(0.62+0.115*row)+wide2+h*0.5",
+          "let": { "wide2": "(0.2+0.06*row)*w*0.4+4*u" },
+          "width": "w",
+          "height": "h",
+          "fill": "mix(mix(light,hills,0.45+0.18*row),#1b0a2a,0.13*row)"
+        }
+      ]
+    }
+  ]
+}

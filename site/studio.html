@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClipSpice Studio: write a motion effect and see it move</title>
+<meta name="description" content="Write an animated title, caption, transition or effect in your browser and see it move while you type. Nothing to install.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://raw.githubusercontent.com; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="studio.js"></script>
+</head>
+<body>
+<div class="bar"><nav aria-label="Main"><a class="logo" href="./">ClipSpice</a><span class="links"><a href="./#shelf">The shelf</a><a href="https://github.com/matrixlolz/clipspice/blob/main/docs/FORMAT.md">Guide</a><a href="https://github.com/matrixlolz/clipspice">GitHub</a></span></nav></div>
+<main class="studio">
+  <div>
+    <h1 class="hidden">ClipSpice Studio</h1>
+    <div class="row">
+      <label class="row">Start from <select id="from"></select></label>
+      <button type="button" class="small" id="tidy">Tidy up</button>
+      <button type="button" class="small" id="share">Put it on the shelf</button>
+    </div>
+    <p id="notice" class="count" role="status"></p>
+    <label class="hidden" for="code">Your spice</label>
+    <textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="problems"></textarea>
+    <ul class="problems" id="problems" aria-live="polite"></ul>
+    <details><summary>What can I write here?</summary><div id="words"></div></details>
+  </div>
+  <div class="side">
+    <div class="stage">
+      <canvas id="stage" role="img" aria-label="Your spice, moving"></canvas>
+      <div class="row wide"><button type="button" class="small" id="play">Pause</button><input type="range" id="time" min="0" max="1000" value="0" aria-label="Moment"><span id="clock"></span></div>
+      <div class="chips" id="shapes" role="group" aria-label="Shape"></div>
+    </div>
+    <div id="controls"></div>
+  </div>
+</main>
+<dialog id="dialog" aria-labelledby="dialog-title">
+  <h2 id="dialog-title">Put it on the shelf</h2>
+  <p>Pick a file name: small letters, numbers and dashes.</p>
+  <label class="hidden" for="file">File name</label>
+  <input id="file" placeholder="my-first-title">
+  <ul class="problems" id="blockers"></ul>
+  <ol>
+    <li>The button below opens GitHub with your file already in it. GitHub makes your own copy of the project when it asks you to.</li>
+    <li>Press <b>Commit changes</b>, then <b>Propose changes</b>.</li>
+    <li>Press <b>Create pull request</b>. A test looks at your spice, then a person does.</li>
+  </ol>
+  <div class="row"><a class="button" id="go" target="_blank" rel="noopener">Open GitHub</a><button type="button" class="small" id="close">Not yet</button></div>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,40 @@
+{
+  "name": "Slam",
+  "kind": "title",
+  "by": "matrixlolz",
+  "about": "Heavy words drop onto the screen one by one and the ground shakes a little each time.",
+  "seconds": 2.6,
+  "tags": ["bold", "sports", "impact", "hook"],
+  "demo": { "backdrop": "night-drive", "shape": "tall" },
+  "controls": {
+    "title": { "type": "text", "default": "wait for it", "label": "Words" },
+    "color": { "type": "color", "default": "#ffffff", "label": "Colour" },
+    "accent": { "type": "color", "default": "#ff3b1f", "label": "Last word" }
+  },
+  "layers": [
+    {
+      "draw": "group",
+      "let": { "hit": "fract(clamp((t-0.16)/0.22, 0, 2.99))", "live": "t > 0.16 && t < 0.9" },
+      "dy": "live ? (1-hit)*(1-hit)*1.6*u*wave(hit*2) : 0",
+      "opacity": "1-leave(0.2)",
+      "layers": [
+        {
+          "draw": "text",
+          "text": "{title}",
+          "case": "upper",
+          "font": "Anton",
+          "size": "27*u",
+          "lineHeight": 1.02,
+          "split": "word",
+          "let": { "k": "inCubic(enter(0.18, i*0.22))" },
+          "when": "k > 0",
+          "scale": "mix(3.4, 1, k)",
+          "blur": "(1-k)*2.5*u",
+          "opacity": "ramp(k, 0, 0.6)",
+          "fill": "i == n-1 && n > 1 ? accent : color",
+          "shadow": { "color": "fade(#000, 0.45)", "y": "0.9*u", "blur": "2.4*u" }
+        }
+      ]
+    }
+  ]
+}

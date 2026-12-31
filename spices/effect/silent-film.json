@@ -1,0 +1,63 @@
+{
+  "name": "Silent Film",
+  "kind": "effect",
+  "by": "matrixlolz",
+  "about": "Turns the clip into a hundred-year-old film: brown tint, dust, scratches and a frame that wobbles.",
+  "seconds": 4,
+  "tags": ["vintage", "film", "sepia"],
+  "demo": { "backdrop": "golden-hills", "shape": "wide" },
+  "let": { "tick": "floor(t*16)" },
+  "layers": [
+    {
+      "draw": "frame",
+      "of": "clip",
+      "saturate": 0.05,
+      "contrast": 1.25,
+      "bright": "1.02+0.05*rand(tick,1)",
+      "dx": "(rand(tick,2)-0.5)*0.5*u",
+      "dy": "(rand(tick,3)-0.5)*0.8*u",
+      "scale": 1.03
+    },
+    { "draw": "box", "width": "w", "height": "h", "fill": "#e0a95c", "blend": "multiply", "opacity": 0.75 },
+    {
+      "draw": "line",
+      "note": "scratches",
+      "repeat": 3,
+      "when": "rand(i,floor(t*5),4) > 0.45",
+      "x": "rand(i,floor(t*2.5),5)*w+noise(t*6,i)*0.8*u",
+      "x2": "rand(i,floor(t*2.5),5)*w+noise(t*6,i)*0.8*u",
+      "y": 0,
+      "y2": "h",
+      "stroke": "#fff6df",
+      "strokeWidth": "0.13*u",
+      "opacity": 0.4
+    },
+    {
+      "draw": "circle",
+      "note": "dust",
+      "repeat": 9,
+      "when": "rand(i,tick,6) > 0.55",
+      "x": "rand(i,tick,7)*w",
+      "y": "rand(i,tick,8)*h",
+      "radius": "(0.15+0.5*rand(i,tick,9))*u",
+      "radiusY": "(0.15+0.3*rand(i,tick,10))*u",
+      "fill": "rand(i,tick,11) > 0.4 ? #1a1208 : #fff3d6",
+      "opacity": 0.65
+    },
+    {
+      "draw": "circle",
+      "radius": "w*0.72",
+      "radiusY": "h*0.72",
+      "fill": { "gradient": "radial", "stops": [["fade(#120a02,0)", 0.62], ["fade(#120a02,0.92)", 1]] }
+    },
+    {
+      "draw": "box",
+      "note": "dark corners outside the oval",
+      "width": "w*1.6",
+      "height": "h*1.6",
+      "stroke": "fade(#120a02,0.25)",
+      "strokeWidth": "min(w,h)*0.62"
+    },
+    { "draw": "grain", "opacity": 0.16, "seed": "tick" }
+  ]
+}

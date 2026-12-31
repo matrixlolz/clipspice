@@ -1,0 +1,24 @@
+{
+  "name": "Punch In",
+  "kind": "effect",
+  "by": "matrixlolz",
+  "about": "The camera jumps closer on the beat, overshoots a little and settles. The classic way to underline a line.",
+  "seconds": 2,
+  "tags": ["zoom", "emphasis", "talking head"],
+  "demo": { "backdrop": "golden-hills", "shape": "tall" },
+  "controls": {
+    "amount": { "type": "number", "default": 1.25, "min": 1.05, "max": 2, "step": 0.05, "label": "How close" },
+    "side": { "type": "number", "default": 0.5, "min": 0, "max": 1, "step": 0.05, "label": "Left or right" },
+    "high": { "type": "number", "default": 0.42, "min": 0, "max": 1, "step": 0.05, "label": "Up or down" }
+  },
+  "let": { "zoom": "mix(1,amount,outBack(enter(0.28)))*(1+0.02*p)" },
+  "layers": [
+    {
+      "draw": "frame",
+      "of": "clip",
+      "scale": "zoom",
+      "dx": "(0.5-side)*(zoom-1)*w",
+      "dy": "(0.5-high)*(zoom-1)*h"
+    }
+  ]
+}

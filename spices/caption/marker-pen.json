@@ -1,0 +1,66 @@
+{
+  "name": "Marker Pen",
+  "kind": "caption",
+  "by": "matrixlolz",
+  "about": "Each word is swiped over with a highlighter the moment it is said, and stays marked.",
+  "seconds": 3,
+  "tags": ["study", "explainer", "notes", "friendly"],
+  "demo": { "backdrop": "sea-breeze", "shape": "tall" },
+  "page": { "words": 5, "letters": 28 },
+  "controls": {
+    "ink": { "type": "color", "default": "#14141c", "label": "Words" },
+    "paper": { "type": "color", "default": "#ffffff", "label": "Paper" },
+    "pen": { "type": "color", "default": "#ffe600", "label": "Pen" }
+  },
+  "layers": [
+    {
+      "draw": "box",
+      "note": "a slip of paper behind all words",
+      "x": "say_x",
+      "y": "say_y",
+      "width": "say_w+11*u",
+      "height": "say_h+11*u",
+      "radius": "1.6*u",
+      "rotate": "-1.4",
+      "fill": "paper",
+      "scale": "mix(0.9,1,outBack(enter(0.2)))",
+      "shadow": { "color": "fade(#000,0.35)", "y": "1*u", "blur": "3*u" }
+    },
+    {
+      "draw": "group",
+      "rotate": "-1.4",
+      "x": "say_x",
+      "y": "say_y",
+      "layers": [
+        {
+          "draw": "text",
+          "text": "{caption}",
+          "font": "Poppins Bold",
+          "size": "8.8*u",
+          "y": "h*0.7",
+          "width": "0.74*w",
+          "lines": 3,
+          "lineHeight": 1.5,
+          "split": "word",
+          "let": { "k": "outCubic(ramp(since,0,0.2))" },
+          "when": "k > 0",
+          "dx": "(k-1)*(pw/2+1.2*u)",
+          "fill": "fade(ink,0)",
+          "plate": { "fill": "pen", "padX": "1.2*u", "padY": "1*u", "radius": "0.8*u", "scaleX": "k" }
+        },
+        {
+          "draw": "text",
+          "as": "say",
+          "text": "{caption}",
+          "font": "Poppins Bold",
+          "size": "8.8*u",
+          "y": "h*0.7",
+          "width": "0.74*w",
+          "lines": 3,
+          "lineHeight": 1.5,
+          "fill": "ink"
+        }
+      ]
+    }
+  ]
+}

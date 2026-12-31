@@ -1,0 +1,38 @@
+{
+  "name": "Time Bar",
+  "kind": "overlay",
+  "by": "matrixlolz",
+  "about": "A thin bar along the edge that fills up while the video plays, so viewers know how much is left.",
+  "seconds": 4,
+  "tags": ["progress", "retention", "simple"],
+  "demo": { "backdrop": "golden-hills", "shape": "tall" },
+  "controls": {
+    "color": { "type": "color", "default": "#ff3b5c", "label": "Colour" },
+    "thick": { "type": "number", "default": 1.6, "min": 0.4, "max": 6, "step": 0.1, "label": "Thickness" },
+    "high": { "type": "number", "default": 0, "min": 0, "max": 1, "step": 1, "label": "0 top, 1 bottom" }
+  },
+  "let": { "y0": "high > 0.5 ? h-thick*u/2 : thick*u/2" },
+  "layers": [
+    { "draw": "box", "y": "y0", "width": "w", "height": "thick*u", "fill": "fade(#000,0.35)" },
+    {
+      "draw": "box",
+      "x": "p*w/2",
+      "y": "y0",
+      "width": "p*w",
+      "height": "thick*u",
+      "fill": {
+        "gradient": "linear",
+        "angle": 0,
+        "stops": [["color", 0], ["color", 0.7], ["mix(color,#fff,0.55)", 1]]
+      }
+    },
+    {
+      "draw": "circle",
+      "x": "p*w",
+      "y": "y0",
+      "radius": "thick*u*0.85",
+      "fill": "#fff",
+      "glow": { "color": "color", "size": "3*u", "strength": 2 }
+    }
+  ]
+}

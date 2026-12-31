@@ -1,0 +1,86 @@
+{
+  "name": "Signal Loss",
+  "kind": "transition",
+  "by": "matrixlolz",
+  "about": "The picture breaks into shifted strips and split colours, then snaps onto the next clip.",
+  "seconds": 0.7,
+  "tags": ["glitch", "tech", "edgy"],
+  "demo": { "backdrop": "city-lights", "backdrop2": "night-drive", "shape": "wide" },
+  "let": { "mess": "1-abs(2*p-1)", "tick": "floor(t*18)" },
+  "layers": [
+    { "draw": "frame", "of": "from", "when": "p < 0.5" },
+    { "draw": "frame", "of": "to", "when": "p >= 0.5" },
+    {
+      "draw": "group",
+      "repeat": 18,
+      "let": {
+        "wild": "rand(i,tick)",
+        "slide": "(rand(i,tick,2)-0.5)*mess*0.5*w",
+        "top": "rand(i,tick,3)*0.95",
+        "tall": "0.015+0.07*rand(i,tick,4)",
+        "next": "rand(i,tick,5) < p"
+      },
+      "when": "wild < mess*1.1",
+      "layers": [
+        {
+          "draw": "frame",
+          "of": "from",
+          "when": "!next",
+          "crop": [0, "top", 1, "tall"],
+          "dx": "slide",
+          "edges": "mirror"
+        },
+        {
+          "draw": "frame",
+          "of": "to",
+          "when": "next",
+          "crop": [0, "top", 1, "tall"],
+          "dx": "slide",
+          "edges": "mirror"
+        }
+      ]
+    },
+    {
+      "draw": "frame",
+      "of": "from",
+      "when": "p < 0.5",
+      "channel": "red",
+      "blend": "lighten",
+      "dx": "mess*3.5*u"
+    },
+    {
+      "draw": "frame",
+      "of": "from",
+      "when": "p < 0.5",
+      "channel": "blue",
+      "blend": "lighten",
+      "dx": "-mess*3.5*u"
+    },
+    {
+      "draw": "frame",
+      "of": "to",
+      "when": "p >= 0.5",
+      "channel": "red",
+      "blend": "lighten",
+      "dx": "mess*3.5*u"
+    },
+    {
+      "draw": "frame",
+      "of": "to",
+      "when": "p >= 0.5",
+      "channel": "blue",
+      "blend": "lighten",
+      "dx": "-mess*3.5*u"
+    },
+    {
+      "draw": "box",
+      "note": "thin scan lines",
+      "repeat": 90,
+      "y": "(i+0.5)/n*h",
+      "width": "w",
+      "height": "h/n*0.35",
+      "fill": "#000",
+      "opacity": "0.3*mess"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "name": "Name Tag",
+  "kind": "overlay",
+  "by": "matrixlolz",
+  "about": "Introduces a person: a colour bar grows, then the name and the job slide out from behind it.",
+  "seconds": 3.6,
+  "tags": ["lower third", "interview", "person", "clean"],
+  "demo": { "backdrop": "city-lights", "shape": "wide" },
+  "controls": {
+    "name": { "type": "text", "default": "Mira Solberg", "label": "Name" },
+    "role": { "type": "text", "default": "Deep sea photographer", "label": "Role" },
+    "color": { "type": "color", "default": "#ffb400", "label": "Colour" }
+  },
+  "let": {
+    "bar": "outExpo(enter(0.4))*(1-inExpo(leave(0.3)))",
+    "slide": "outExpo(enter(0.55,0.18))*(1-inExpo(leave(0.35,0.12)))",
+    "left": "7*u",
+    "mid": "h*(w > h ? 0.8 : 0.76)"
+  },
+  "layers": [
+    {
+      "draw": "group",
+      "clip": { "draw": "box", "x": "left+w/2+1.2*u", "y": "mid", "width": "w", "height": "30*u" },
+      "dx": "(1-slide)*-(max(name_w,role_w)+12*u)",
+      "layers": [
+        {
+          "draw": "box",
+          "x": "left+(max(name_w,role_w)+9*u)/2",
+          "y": "mid",
+          "width": "max(name_w,role_w)+9*u",
+          "height": "19*u",
+          "fill": "fade(#0c0e16,0.86)"
+        },
+        {
+          "draw": "text",
+          "as": "name",
+          "text": "{name}",
+          "font": "Poppins Bold",
+          "size": "7*u",
+          "align": "left",
+          "x": "left+5*u",
+          "y": "mid-3.4*u",
+          "width": "0.75*w",
+          "lines": 1,
+          "fill": "#ffffff"
+        },
+        {
+          "draw": "text",
+          "as": "role",
+          "text": "{role}",
+          "font": "Poppins",
+          "size": "4.2*u",
+          "align": "left",
+          "x": "left+5*u",
+          "y": "mid+4.6*u",
+          "width": "0.75*w",
+          "lines": 1,
+          "fill": "color"
+        }
+      ]
+    },
+    { "draw": "box", "x": "left+0.6*u", "y": "mid", "width": "1.4*u", "height": "19*u*bar", "fill": "color" }
+  ]
+}

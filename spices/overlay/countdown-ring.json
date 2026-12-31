@@ -1,0 +1,64 @@
+{
+  "name": "Countdown Ring",
+  "kind": "overlay",
+  "by": "matrixlolz",
+  "about": "Counts down with a ring that empties once for every second and a small jump on each number.",
+  "seconds": 3.4,
+  "tags": ["countdown", "timer", "launch", "suspense"],
+  "demo": { "backdrop": "warp-speed", "shape": "square" },
+  "controls": {
+    "from": { "type": "number", "default": 3, "min": 1, "max": 10, "step": 1, "label": "Start at" },
+    "last": { "type": "text", "default": "GO", "label": "At the end" },
+    "color": { "type": "color", "default": "#ffd23f", "label": "Colour" }
+  },
+  "let": {
+    "beat": "(d-0.6)/round(from)",
+    "left": "round(from)-floor(t/beat)",
+    "part": "fract(t/beat)",
+    "going": "left > 0",
+    "hop": "outBack(clamp(part*beat/0.22))"
+  },
+  "layers": [
+    { "draw": "circle", "when": "going", "radius": "24*u", "fill": "fade(#000,0.45)" },
+    {
+      "draw": "circle",
+      "when": "going",
+      "radius": "24*u",
+      "stroke": "fade(#fff,0.2)",
+      "strokeWidth": "2.4*u"
+    },
+    {
+      "draw": "circle",
+      "when": "going",
+      "radius": "24*u",
+      "stroke": "color",
+      "strokeWidth": "2.4*u",
+      "trimEnd": "1-inOutSine(part)",
+      "glow": { "color": "fade(color,0.8)", "size": "3*u" }
+    },
+    {
+      "draw": "text",
+      "when": "going",
+      "text": "{left}",
+      "font": "Archivo Black",
+      "size": "28*u",
+      "lines": 1,
+      "scale": "mix(1.5,1,hop)",
+      "opacity": "min(1,part*8)",
+      "fill": "#ffffff"
+    },
+    {
+      "draw": "text",
+      "when": "!going",
+      "text": "{last}",
+      "font": "Archivo Black",
+      "size": "40*u",
+      "lines": 1,
+      "scale": "mix(0.4,1,outBack(ramp(t,d-0.6,d-0.35)))+0.3*leave(0.3)",
+      "opacity": "1-leave(0.2)",
+      "fill": "color",
+      "stroke": "#0b0b10",
+      "strokeWidth": "1.4*u"
+    }
+  ]
+}

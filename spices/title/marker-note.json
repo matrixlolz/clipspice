@@ -1,0 +1,50 @@
+{
+  "name": "Marker Note",
+  "kind": "title",
+  "by": "matrixlolz",
+  "about": "Handwritten words with a marker line that draws itself underneath, wobble included.",
+  "seconds": 2.8,
+  "tags": ["handmade", "friendly", "vlog", "notes"],
+  "demo": { "backdrop": "sea-breeze", "shape": "tall" },
+  "controls": {
+    "title": { "type": "text", "default": "day one of trying this", "label": "Words" },
+    "color": { "type": "color", "default": "#1c1c28", "label": "Ink" },
+    "mark": { "type": "color", "default": "#ffd60a", "label": "Marker" }
+  },
+  "layers": [
+    {
+      "draw": "group",
+      "rotate": "-3",
+      "y": "h*0.36",
+      "opacity": "1-leave(0.25)",
+      "layers": [
+        {
+          "draw": "path",
+          "note": "a rough marker swipe",
+          "path": "M2 52 C20 46 34 56 52 51 C68 46 82 55 98 48",
+          "size": "note_w*1.08",
+          "x": "note_x",
+          "y": "note_y+note_h/2+4.5*u",
+          "stroke": "mark",
+          "strokeWidth": "3.4*u",
+          "trimEnd": "inOutCubic(enter(0.55,0.65))"
+        },
+        {
+          "draw": "text",
+          "as": "note",
+          "text": "{title}",
+          "font": "Permanent Marker",
+          "y": "h*0.36",
+          "size": "13*u",
+          "width": "0.8*w",
+          "split": "letter",
+          "let": { "k": "outBack(enter(0.22,i*0.028))" },
+          "when": "k > 0.02",
+          "scale": "k",
+          "rotate": "(1-k)*-20+(rand(i,2)-0.5)*3",
+          "fill": "color"
+        }
+      ]
+    }
+  ]
+}

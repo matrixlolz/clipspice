@@ -1,0 +1,12 @@
+name: An idea for a spice
+description: You have something in mind but don't want to build it yourself.
+labels: [idea]
+body:
+  - type: dropdown
+    attributes: { label: Kind, options: [Title, Caption, Transition, Overlay, Effect, Backdrop, Not sure] }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: What should people see?, description: Tell it like a short film. What happens first, then what, and how does it end? }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: What is it good for? }

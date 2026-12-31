@@ -1,0 +1,31 @@
+{
+  "name": "Whip Pan",
+  "kind": "transition",
+  "by": "matrixlolz",
+  "about": "The camera swings sideways so fast that both clips smear into one another.",
+  "seconds": 0.6,
+  "tags": ["fast", "camera", "energy"],
+  "demo": { "backdrop": "golden-hills", "backdrop2": "city-lights", "shape": "wide" },
+  "let": { "k": "inOutQuart(p)", "smear": "(1-pow(abs(2*p-1),2))*0.16*w" },
+  "layers": [
+    {
+      "draw": "group",
+      "note": "nine copies, each a little further along and a little lighter, make the blur",
+      "repeat": 9,
+      "let": { "slip": "(i/(n-1)-0.5)*smear" },
+      "opacity": "1/(i+1)",
+      "layers": [
+        { "draw": "frame", "of": "from", "dx": "-k*w+slip" },
+        { "draw": "frame", "of": "to", "dx": "(1-k)*w+slip" },
+        {
+          "draw": "frame",
+          "of": "from",
+          "note": "mirrored neighbours, so the smear never shows an empty edge",
+          "scaleX": -1,
+          "dx": "-(1+k)*w+slip"
+        },
+        { "draw": "frame", "of": "to", "scaleX": -1, "dx": "(2-k)*w+slip" }
+      ]
+    }
+  ]
+}

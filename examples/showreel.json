@@ -1,0 +1,20 @@
+{
+  "note": "The film in the README. Everything in it comes from the shelf: clipspice edit examples/showreel.json -o showreel.mp4",
+  "size": "tall",
+  "fps": 30,
+  "clips": [
+    { "use": "night-drive", "seconds": 2.6 },
+    { "use": "sea-breeze", "seconds": 2.6, "join": "whip-pan" },
+    { "use": "comic-burst", "seconds": 1.9, "join": "iris-pop" },
+    { "use": "golden-hills", "seconds": 3.3, "join": "crumble", "effects": ["handheld"] },
+    { "use": "city-lights", "seconds": 2.6, "join": "ribbon-wipe" }
+  ],
+  "layers": [
+    { "use": "slam", "at": 0.1, "seconds": 2.2, "with": { "title": "spice it up" } },
+    { "use": "loud-and-clear", "words": "showreel.srt" },
+    { "use": "comic-pow", "at": 4.2, "seconds": 1.4, "with": { "title": "wow!" } },
+    { "use": "marker-note", "at": 5.7, "seconds": 2, "with": { "title": "made by people like you" } },
+    { "use": "neon-sign", "at": 8.2, "seconds": 2.4, "with": { "title": "open source" } },
+    { "use": "confetti-pop", "at": 8.6, "seconds": 2.2 }
+  ]
+}

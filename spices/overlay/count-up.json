@@ -1,0 +1,59 @@
+{
+  "name": "Count Up",
+  "kind": "overlay",
+  "by": "matrixlolz",
+  "about": "A number races up to its final value, lands with a bump and shows what it stands for.",
+  "seconds": 3.2,
+  "tags": ["number", "stats", "data", "milestone"],
+  "demo": { "backdrop": "ink-drift", "shape": "square" },
+  "controls": {
+    "number": { "type": "number", "default": 128400, "min": 0, "max": 1000000000, "step": 1, "label": "Number" },
+    "before": { "type": "text", "default": "+", "label": "In front" },
+    "label": { "type": "text", "default": "new listeners this year", "label": "What it is" },
+    "color": { "type": "color", "default": "#5dffb0", "label": "Colour" }
+  },
+  "let": { "k": "outExpo(ramp(t,0.1,d*0.55))", "land": "max(0,1-abs(t-d*0.5)/0.16)" },
+  "layers": [
+    {
+      "draw": "group",
+      "opacity": "enter(0.2)*(1-leave(0.25))",
+      "layers": [
+        {
+          "draw": "text",
+          "as": "big",
+          "text": "{before}{comma(number*k)}",
+          "font": "Bebas Neue",
+          "size": "34*u",
+          "width": "0.88*w",
+          "lines": 1,
+          "y": "h/2-5*u",
+          "scale": "1+0.07*land",
+          "fill": "color",
+          "shadow": { "color": "fade(#000,0.4)", "y": "1*u", "blur": "3*u" }
+        },
+        {
+          "draw": "line",
+          "x": "w/2-34*u*k",
+          "x2": "w/2+34*u*k",
+          "y": "h/2+11.5*u",
+          "y2": "h/2+11.5*u",
+          "stroke": "fade(#fff,0.35)",
+          "strokeWidth": "0.5*u"
+        },
+        {
+          "draw": "text",
+          "text": "{label}",
+          "font": "Poppins",
+          "size": "6*u",
+          "width": "0.8*w",
+          "lines": 2,
+          "y": "h/2+19*u",
+          "split": "word",
+          "dy": "(1-outCubic(enter(0.4,d*0.42+i*0.05)))*3*u",
+          "opacity": "enter(0.3,d*0.42+i*0.05)",
+          "fill": "#ffffff"
+        }
+      ]
+    }
+  ]
+}

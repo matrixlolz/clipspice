@@ -1,0 +1,113 @@
+{
+  "name": "Sea Breeze",
+  "kind": "backdrop",
+  "by": "matrixlolz",
+  "about": "Bright paper waves roll past while a little sailing boat bobs on them.",
+  "seconds": 6,
+  "tags": ["summer", "bright", "playful", "loop"],
+  "controls": {
+    "sky": { "type": "color", "default": "#8fe3ff", "label": "Sky" },
+    "sea": { "type": "color", "default": "#0a7fbf", "label": "Sea" },
+    "sail": { "type": "color", "default": "#ff5a4f", "label": "Sail" }
+  },
+  "layers": [
+    {
+      "draw": "box",
+      "width": "w",
+      "height": "h",
+      "fill": { "gradient": "linear", "angle": 90, "stops": [["sky", 0], ["mix(sky,#fff,0.75)", 0.6]] }
+    },
+    {
+      "draw": "circle",
+      "x": "w*0.78",
+      "y": "h*0.2",
+      "radius": "8*u",
+      "fill": "#fff2a8",
+      "glow": { "color": "#fff6c9", "size": "10*u" }
+    },
+    {
+      "draw": "group",
+      "note": "clouds",
+      "repeat": 4,
+      "let": { "cx": "(0.12+0.27*i)*w", "cy": "h*(0.12+0.16*rand(i,6))", "s": "(0.7+0.6*rand(i,3))*u" },
+      "dx": "wave(p+i*0.3)*3*u",
+      "layers": [
+        {
+          "draw": "circle",
+          "repeat": 4,
+          "x": "cx+(i-1.5)*6*s",
+          "y": "cy-(i==1 || i==2 ? 2.4*s : 0)",
+          "radius": "(i==1 || i==2 ? 6 : 4.2)*s",
+          "fill": "#fff"
+        },
+        {
+          "draw": "box",
+          "x": "cx",
+          "y": "cy+2*s",
+          "width": "26*s",
+          "height": "4.6*s",
+          "radius": "2.3*s",
+          "fill": "#fff"
+        }
+      ]
+    },
+    {
+      "draw": "group",
+      "note": "the boat",
+      "x": "w*0.42",
+      "y": "h*0.6",
+      "dy": "wave(p*2)*1.4*u",
+      "rotate": "wave(p*2+0.2)*5",
+      "layers": [
+        {
+          "draw": "path",
+          "path": "M50 0 L50 78 L8 78 Z",
+          "x": "w*0.42-1*u",
+          "y": "h*0.6-15*u",
+          "size": "26*u",
+          "fill": "sail"
+        },
+        {
+          "draw": "path",
+          "path": "M50 12 L88 78 L50 78 Z",
+          "x": "w*0.42+0.4*u",
+          "y": "h*0.6-15*u",
+          "size": "26*u",
+          "fill": "#fff"
+        },
+        {
+          "draw": "path",
+          "path": "M4 40 L96 40 Q86 70 66 72 L30 72 Q12 68 4 40 Z",
+          "x": "w*0.42",
+          "y": "h*0.6-5*u",
+          "size": "30*u",
+          "fill": "#6b3a1e"
+        }
+      ]
+    },
+    {
+      "draw": "group",
+      "note": "rows of waves, each made of bumps that slide by one bump for each loop",
+      "repeat": 5,
+      "let": { "row": "i", "size": "(9+2.5*i)*u", "top": "h*(0.6+0.085*i)" },
+      "layers": [
+        {
+          "draw": "box",
+          "y": "top+h/2",
+          "width": "w",
+          "height": "h",
+          "fill": "mix(mix(sea,#fff,0.42-0.1*row),#02294a,0.09*row)"
+        },
+        {
+          "draw": "circle",
+          "repeat": "ceil(w/(size*1.5))+3",
+          "x": "(i-1)*size*1.5+(mod(row,2)==0 ? p : 1-p)*size*1.5",
+          "y": "top+size*0.28+wave(p+row*0.2)*0.8*u",
+          "radius": "size*0.86",
+          "radiusY": "size*0.5",
+          "fill": "mix(mix(sea,#fff,0.42-0.1*row),#02294a,0.09*row)"
+        }
+      ]
+    }
+  ]
+}

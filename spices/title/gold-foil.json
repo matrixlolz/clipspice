@@ -1,0 +1,79 @@
+{
+  "name": "Gold Foil",
+  "kind": "title",
+  "by": "matrixlolz",
+  "about": "Rich gold letters fade up while a strip of light slides over them. For awards, weddings and luxury.",
+  "seconds": 3.4,
+  "tags": ["luxury", "award", "wedding", "shine"],
+  "demo": { "backdrop": "warp-speed", "shape": "wide" },
+  "controls": {
+    "title": { "type": "text", "default": "best of the year", "label": "Words" },
+    "gold": { "type": "color", "default": "#e0a83a", "label": "Metal" }
+  },
+  "let": { "show": "outCubic(enter(0.9))*(1-leave(0.4))" },
+  "layers": [
+    {
+      "draw": "group",
+      "opacity": "show",
+      "scale": "mix(0.94,1.03,p)",
+      "layers": [
+        {
+          "draw": "text",
+          "as": "award",
+          "text": "{title}",
+          "case": "upper",
+          "font": "DM Serif",
+          "size": "17*u",
+          "width": "0.8*w",
+          "spacing": "0.9*u",
+          "split": "letter",
+          "blur": "(1-outCubic(enter(0.7,i*0.03)))*1.6*u",
+          "fill": {
+            "gradient": "linear",
+            "angle": 90,
+            "stops": [
+              ["mix(gold,#fff,0.65)", 0],
+              ["gold", 0.42],
+              ["mix(gold,#3a1c00,0.6)", 0.55],
+              ["mix(gold,#fff,0.35)", 0.8],
+              ["gold", 1]
+            ]
+          }
+        },
+        {
+          "draw": "text",
+          "text": "{title}",
+          "case": "upper",
+          "font": "DM Serif",
+          "size": "17*u",
+          "width": "0.8*w",
+          "spacing": "0.9*u",
+          "split": "letter",
+          "let": { "shine": "1-abs(px-mix(award_x-award_w*0.75,award_x+award_w*0.75,ramp(t,0.7,1.9)))/(9*u)" },
+          "when": "shine > 0",
+          "opacity": "shine",
+          "fill": "#fffbe8",
+          "glow": { "color": "#ffe9a8", "size": "3*u" }
+        },
+        {
+          "draw": "line",
+          "x": "award_x-award_w/2*outCubic(enter(0.9,0.5))",
+          "x2": "award_x+award_w/2*outCubic(enter(0.9,0.5))",
+          "y": "award_y+award_h/2+6*u",
+          "y2": "award_y+award_h/2+6*u",
+          "stroke": "gold",
+          "strokeWidth": "0.3*u"
+        },
+        {
+          "draw": "star",
+          "points": 4,
+          "radius": "2.2*u*outBack(enter(0.5,0.9))",
+          "inner": "0.7*u*outBack(enter(0.5,0.9))",
+          "x": "award_x",
+          "y": "award_y+award_h/2+6*u",
+          "fill": "mix(gold,#fff,0.6)"
+        }
+      ]
+    }
+  ]
+}

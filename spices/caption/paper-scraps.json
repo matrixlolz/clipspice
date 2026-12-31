@@ -1,0 +1,37 @@
+{
+  "name": "Paper Scraps",
+  "kind": "caption",
+  "by": "matrixlolz",
+  "about": "Every word is a crooked scrap of coloured paper slapped onto the picture.",
+  "seconds": 3,
+  "tags": ["collage", "punk", "funny", "diy"],
+  "demo": { "backdrop": "comic-burst", "shape": "tall" },
+  "page": { "words": 4, "letters": 22 },
+  "controls": {
+    "one": { "type": "color", "default": "#fffdf2", "label": "Paper 1" },
+    "two": { "type": "color", "default": "#17181f", "label": "Paper 2" },
+    "three": { "type": "color", "default": "#21c3ff", "label": "Paper 3" }
+  },
+  "layers": [
+    {
+      "draw": "text",
+      "text": "{caption}",
+      "case": "upper",
+      "font": "Archivo Black",
+      "size": "10.5*u",
+      "y": "h*0.68",
+      "width": "0.72*w",
+      "lines": 3,
+      "lineHeight": 1.72,
+      "split": "word",
+      "let": { "kind": "mod(i,3)", "k": "ramp(since,-0.03,0.09)" },
+      "when": "k > 0",
+      "scale": "mix(1.9,1,outCubic(k))",
+      "rotate": "(rand(i,n,7)-0.5)*13",
+      "dy": "(rand(i,n,8)-0.5)*2*u",
+      "fill": "kind==1 ? one : two",
+      "plate": { "fill": "kind==0 ? one : kind==1 ? two : three", "padX": "2.4*u", "padY": "2.5*u", "radius": 0 },
+      "shadow": { "color": "fade(#000,0.5)", "x": "0.5*u", "y": "0.8*u", "blur": "0.7*u" }
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "name": "Kinetic Stack",
+  "kind": "title",
+  "by": "matrixlolz",
+  "about": "The same words stacked in rows that slide past each other, with one solid row in the middle.",
+  "seconds": 3,
+  "tags": ["modern", "poster", "loop", "fashion"],
+  "demo": { "backdrop": "ink-drift", "shape": "tall" },
+  "controls": {
+    "title": { "type": "text", "default": "new drop", "label": "Words" },
+    "color": { "type": "color", "default": "#f6ff4d", "label": "Colour" }
+  },
+  "layers": [
+    {
+      "draw": "group",
+      "rotate": "-8",
+      "opacity": "1-leave(0.25)",
+      "layers": [
+        {
+          "draw": "text",
+          "as": "one",
+          "text": "{title}",
+          "case": "upper",
+          "font": "Archivo Black",
+          "size": "24*u",
+          "width": "4*w",
+          "lines": 1,
+          "fill": "color",
+          "opacity": 0,
+          "when": "0"
+        },
+        {
+          "draw": "group",
+          "repeat": 9,
+          "let": { "row": "i-4", "side": "mod(i,2)==0 ? 1 : -1", "k": "outExpo(enter(0.7,abs(row)*0.06))" },
+          "dy": "row*(one_h+4.5*u)",
+          "opacity": "k*(row==0 ? 1 : 0.9)",
+          "layers": [
+            {
+              "draw": "text",
+              "repeat": 5,
+              "text": "{title}",
+              "case": "upper",
+              "font": "Archivo Black",
+              "size": "24*u",
+              "width": "4*w",
+              "lines": 1,
+              "dx": "(i-2)*(one_w+7*u)+side*((1-k)*60*u+(p-0.5)*26*u)",
+              "fill": "row==0 ? color : fade(color,0)",
+              "stroke": "color",
+              "strokeWidth": "row==0 ? 0 : 0.35*u"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

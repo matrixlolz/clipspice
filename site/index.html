@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClipSpice: motion graphics that anyone, and any AI, can use</title>
+<meta name="description" content="An open shelf of animated titles, captions, transitions and effects. Each one is a single small file. Play with them, use them in any video, add your own.">
+<meta property="og:title" content="ClipSpice">
+<meta property="og:description" content="An open shelf of animated titles, captions, transitions and effects. Each one is a single small file.">
+<meta property="og:image" content="https://matrixlolz.github.io/clipspice/posters/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://github.com https://avatars.githubusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="gallery.js"></script>
+</head>
+<body>
+<header class="hero">
+  <nav aria-label="Main">
+    <a class="logo" href="./">ClipSpice</a>
+    <span class="links"><a href="#shelf">The shelf</a><a href="studio.html">Studio</a><a href="https://github.com/matrixlolz/clipspice">GitHub</a></span>
+  </nav>
+  <div class="hero-in">
+    <div>
+      <h1>Spice up<br>any video.</h1>
+      <p class="lead">Animated titles, captions, transitions and effects that you, or your AI, can drop into any video. Each one is a single small file, made by someone who wanted to see it move.</p>
+      <p class="actions"><a class="button" href="studio.html">Make one yourself</a><a class="button ghost" href="#shelf">Look around</a></p>
+    </div>
+    <div class="phone"><canvas id="reel" role="img" aria-label="A short film cut together from the pieces on this page"></canvas></div>
+  </div>
+</header>
+<main id="shelf">
+  <div class="tools">
+    <div class="chips" id="kinds" role="group" aria-label="Kind"></div>
+    <div class="chips" id="shapes" role="group" aria-label="Shape of the pictures"></div>
+    <label class="search"><span class="hidden">Search</span><input id="search" type="search" placeholder="Search: neon, podcast, party"></label>
+  </div>
+  <p id="count" class="count" role="status"></p>
+  <div id="grid" class="grid"></div>
+  <noscript><p>The pictures on this page are drawn by your browser, so they need JavaScript.</p></noscript>
+</main>
+<section class="agent">
+  <div>
+    <h2>Your AI can cook with it</h2>
+    <p>Tell Claude Code, or any agent that runs commands, what you want. It picks from the shelf, cuts the clips and looks at the result before it shows you.</p>
+    <ol>
+      <li>In Claude Code, type these two lines: <code>/plugin marketplace add matrixlolz/clipspice</code> <code>/plugin install clipspice@clipspice</code></li>
+      <li>Ask for a video: “Take seconds 12 to 32 of talk.mp4, make it tall, add loud captions from talk.srt and a countdown at the start.”</li>
+    </ol>
+  </div>
+  <div>
+    <h2>Or cook yourself</h2>
+    <p>Everything also works from the command line, without a browser and without an account. Titles and overlays come out see-through, so they fit into Premiere, DaVinci Resolve, CapCut or whatever you cut with.</p>
+    <pre><code>npx github:matrixlolz/clipspice make slam \
+  --with title="Hello" -o hello.mov</code></pre>
+  </div>
+  <div>
+    <h2>Put your own on the shelf</h2>
+    <p>A spice is a short list of shapes and words with little formulas for how they move. You write it in the studio and see it move while you type. When you like it, one button opens GitHub with your file in it. Your name stays on it.</p>
+    <p class="actions"><a class="button" href="studio.html">Open the studio</a><a class="button ghost light" href="https://github.com/matrixlolz/clipspice/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22">Ideas to pick up</a></p>
+  </div>
+</section>
+<footer>
+  <p>Open source under the MIT licence. Built with Claude Code by <a href="https://github.com/matrixlolz">matrixlolz</a> and everyone whose name is on a jar.</p>
+</footer>
+</body>
+</html>
