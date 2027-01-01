@@ -3,6 +3,7 @@
 import { compileSpice } from './engine/compile.js';
 import { drawDemo } from './engine/demo.js';
 import { createPainter } from './engine/draw.js';
+import { hasFilter } from './engine/filter.js';
 import { FONTS } from './engine/spec.js';
 
 export const painter = createPainter((w, h) => {
@@ -57,7 +58,8 @@ export class Player {
     start();
   }
   resize([a, b], width) {
-    const w = Math.max(2, Math.round(width));
+    // Without a filter of its own, a canvas needs more time for each dot.
+    const w = Math.max(2, Math.round(hasFilter(this.ctx) ? width : Math.min(width, 640)));
     this.canvas.width = w;
     this.canvas.height = Math.round((w * b) / a);
     this.fresh = true;

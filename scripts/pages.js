@@ -21,7 +21,8 @@ export function shelf() {
 export function spicePage({ id, json }, all) {
   const before = all.find((s) => s.id === json.after);
   const after = before ? `, after <a href="../${before.id}/">${escape(before.json.name)}</a> by @${escape(before.json.by)}` : '';
-  const words = { id, name: json.name, kind: json.kind, by: json.by, about: json.about };
+  const one = `${/^[aeiou]/.test(json.kind) ? 'an' : 'a'} ${json.kind}`;
+  const words = { one, One: one[0].toUpperCase() + one.slice(1), id, name: json.name, kind: json.kind, by: json.by, about: json.about };
   return fs.readFileSync(path.join(ROOT, 'site', 'spice.html'), 'utf8')
     .replace(/\{\{(\w+)\}\}/g, (_, key) => (key === 'after' ? after : escape(words[key])));
 }
