@@ -5,16 +5,25 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { drawDemo, demoLength } from '../engine/demo.js';
+import { KINDS } from '../engine/spec.js';
 import { inspect } from '../lib/inspect.js';
 import { createCanvas, painter, ROOT } from '../lib/node-canvas.js';
 import { files, get, open } from '../lib/shelf.js';
 
 const { BASE, HEAD_REPO, HEAD_SHA, GITHUB_STEP_SUMMARY } = process.env;
 let changed = [];
+let added = [];
 if (BASE) {
   const list = execFileSync('git', ['diff', '--name-only', '--diff-filter=d', '-z', `${BASE}...HEAD`], { cwd: ROOT, encoding: 'utf8' });
-  changed = list.split('\0').filter((f) => /^spices\/[a-z]+\/[^/]+\.json$/.test(f));
+  added = list.split('\0').filter(Boolean);
+  changed = added.filter((f) => /^spices\/[a-z]+\/[^/]+\.json$/.test(f));
 }
+const isSpice = (file) => {
+  try {
+    const json = JSON.parse(fs.readFileSync(file, 'utf8'));
+    return Boolean(json.kind && json.layers);
+  } catch { return false; }
+};
 // An engine change can break any spice, and so can a new name. Look at all of them.
 const all = files().map((f) => f.file);
 const results = all.map((file) => inspect(file));
@@ -50,10 +59,13 @@ const others = results.filter((r) => r.problems.length && !isNew(r));
 if (others.length) lines.push('### Spices that were already here and now have problems', '', ...others.flatMap((r) => r.problems.map((q) => `- **${plain(r.id)}** ${plain(q.at)} ${plain(q.says)}`)), '');
 if (!lines.length) lines.push(`All ${results.length} spices work.`);
 
-const strays = fs.readdirSync(path.join(ROOT, 'spices'), { recursive: true, withFileTypes: true }).filter((f) => f.isFile() && !f.name.endsWith('.json'));
-for (const f of strays) lines.push(`- **${plain(f.name)}** isn't a .json file, so it can't be in "spices"`);
+// A file in the wrong place would pass without ever being looked at.
+const strays = fs.readdirSync(path.join(ROOT, 'spices'), { recursive: true }).map((f) => path.join(ROOT, 'spices', f)).filter((f) => fs.statSync(f).isFile() && !all.includes(f));
+const lost = added.filter((f) => f.endsWith('.json') && !f.startsWith('spices/') && isSpice(path.join(ROOT, f)));
+if (strays.length || lost.length) lines.push('### Files in the wrong place', '', `A spice is one .json file in the folder of its kind: ${Object.keys(KINDS).map((k) => `spices/${k}`).join(', ')}.`, '');
+for (const f of [...strays.map((s) => path.relative(ROOT, s)), ...lost]) lines.push(`- **${plain(f)}**`);
 
 const text = `${lines.join('\n')}\n`;
 if (GITHUB_STEP_SUMMARY) fs.appendFileSync(GITHUB_STEP_SUMMARY, text);
 console.log(text);
-if (strays.length || results.some((r) => r.problems.length)) process.exitCode = 1;
+if (strays.length || lost.length || results.some((r) => r.problems.length)) process.exitCode = 1;

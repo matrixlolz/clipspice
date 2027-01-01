@@ -1,6 +1,6 @@
 import { compileSpice } from './engine/compile.js';
 import { demoLength } from './engine/demo.js';
-import { likeness } from './engine/likeness.js';
+import { isStillStarter, likeness } from './engine/likeness.js';
 import { functions, timed } from './engine/math.js';
 import { CAPTION_NAMES, COMMON, DRAWS, FONTS, KINDS, MEASURED, NAMES, PIECE_NAMES } from './engine/spec.js';
 import { calm, controlFields, copyButton, el, loadFonts, loadShelf, onFonts, Player } from './player.js';
@@ -160,6 +160,7 @@ function judge() {
   if (json && shelf.some((s) => s.json.name.toLowerCase() === String(json.name).toLowerCase())) list.push({ at: 'name', says: 'is already on the shelf' });
   if (json && /change me/.test(JSON.stringify(json.tags))) list.push({ at: 'tags', says: 'are still the ones from the start. Pick words that people would search for' });
   if (json && /^Say in one or two/.test(json.about)) list.push({ at: 'about', says: 'still has the text from the start' });
+  if (json && KINDS[json.kind] && isStillStarter(json, starter(json.kind, 'x'))) list.push({ at: 'layers', says: 'still move like the ones from the start. Change what they do, not only the colours or words' });
   show($('blockers'), list, list.length ? '' : 'Ready to go.');
   const go = $('go');
   if (list.length) { go.removeAttribute('href'); go.setAttribute('aria-disabled', 'true'); go.style.opacity = 0.4; return; }

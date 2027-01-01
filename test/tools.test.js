@@ -44,9 +44,13 @@ test('the check finds what a person would see', () => {
     const json = starter(kind, 'zz-test');
     Object.assign(json, { by: 'octocat', name: 'Zz Test' });
     change(json);
-    return inspect(put('zz-test.json', json)).problems.map((p) => p.says).join('\n');
+    // Only the backdrops, so that a new spice on the shelf can't break this test.
+    return inspect(put('zz-test.json', json), files().filter((f) => f.id === 'golden-hills')).problems.map((p) => p.says).join('\n');
   };
-  assert.equal(check('title', () => {}), '');
+  assert.match(check('title', () => {}), /^still move like the ones from the start/);
+  assert.match(check('title', (j) => { j.controls.color.default = '#ffffff'; j.controls.title.default = 'Hello'; }), /^still move like/);
+  assert.equal(check('title', (j) => { j.layers[0].rotate = '(1-k)*40'; j.layers[0].dy = '0'; j.layers[0].split = 'letter'; }), '');
+  assert.equal(check('title', (j) => { j.layers.unshift({ draw: 'circle', radius: '30*u*enter(0.4)', fill: '#ffffff', y: 'h*0.4', opacity: '1-leave(0.3)' }); }), '');
   assert.match(check('title', (j) => { j.layers[0].dx = '9*w'; }), /show almost nothing/);
   assert.match(check('transition', (j) => { j.layers[1].dx = '(1-p*0.8)*w'; }), /end with the plain second clip|leave .* empty/);
   assert.match(check('backdrop', (j) => { j.layers[1].y = 'rand(i, 2)*h + t*9*u'; }), /don't loop/);

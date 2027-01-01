@@ -12,9 +12,13 @@ const fingerprint = (json) => {
   walk(json.let ?? {}, 'let');
   return parts;
 };
-export function likeness(a, b) {
+const compare = (a, b, size) => {
   const [x, y] = [fingerprint(a), fingerprint(b)];
   let both = 0;
   for (const q of x) if (y.has(q)) both++;
-  return both / Math.max(1, Math.min(x.size, y.size));
-}
+  return both / Math.max(1, size(x.size, y.size));
+};
+export const likeness = (a, b) => compare(a, b, Math.min);
+
+/** True while a new spice still does what its starter did. Adding to it is fine. */
+export const isStillStarter = (json, start) => compare(json, start, Math.max) > 0.85;
