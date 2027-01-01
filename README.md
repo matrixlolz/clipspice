@@ -76,7 +76,7 @@ Captions follow the words in an `.srt`, `.vtt` or word-by-word `.json` file, and
 
 `engine/` is the part that reads and draws spices, in plain JavaScript with no packages. `lib/` and `bin/` are the command line tool. `site/` is the gallery and the studio. `spices/` is the shelf. The only package is [@napi-rs/canvas](https://github.com/Brooooooklyn/canvas), which draws outside a browser.
 
-ClipSpice was built with [Claude Code](https://claude.com/claude-code) and is looked after by [matrixlolz](https://github.com/matrixlolz).
+ClipSpice is looked after by [matrixlolz](https://github.com/matrixlolz).
 
 ## Licence
 
