@@ -2,6 +2,7 @@
 // and on the command line, so what people see in the gallery is what they get.
 
 import { css, parseHex } from './color.js';
+import { applyFilter, filterText, hasFilter, planFor } from './filter.js';
 import { rand } from './math.js';
 import { boxPoints, circlePoints, flatten, starPoints, trace, trim } from './path.js';
 import { BLENDS, LIMITS } from './spec.js';
@@ -11,9 +12,13 @@ const DEG = Math.PI / 180;
 const clamp = (x, a, b) => Math.min(Math.max(x, a), b);
 export class TooMuch extends Error {}
 
-/** One canvas maker for each place this runs in: (width, height) => canvas. */
-export function createPainter(makeCanvas) {
+/**
+ * One canvas maker for each place this runs in: (width, height) => canvas.
+ * "ownFilter" blurs without the help of the canvas, for the ones that can't.
+ */
+export function createPainter(makeCanvas, { ownFilter } = {}) {
   const spare = new Map();
+  const own = () => (ownFilter ??= !hasFilter(makeCanvas(1, 1).getContext('2d')));
   let noise = null;
 
   function borrow(w, h) {
@@ -163,24 +168,67 @@ export function createPainter(makeCanvas) {
     if (++state.drawn > LIMITS.drawn) throw new TooMuch(`draws more than ${LIMITS.drawn} things in one frame`);
   }
 
-  // Moves, turns, fades and mixes. Gives false if nothing would be visible.
-  function begin(state, ctx, layer, scope, x, y, { composite = true, plain = false } = {}) {
+  // Moves, turns, fades and mixes. Gives the context to draw on and what to
+  // call after that, or nothing if it wouldn't be visible.
+  function begin(state, ctx, layer, scope, x, y, { composite = true, plain = false, reach } = {}) {
     const p = layer.props;
     const opacity = clamp(num(p, 'opacity', scope, 1), 0, 1);
-    if (composite && opacity <= 0.002) return false;
+    if (composite && opacity <= 0.002) return null;
     const scale = num(p, 'scale', scope, 1);
     const [sx, sy] = [scale * num(p, 'scaleX', scope, 1), scale * num(p, 'scaleY', scope, 1)];
-    if (Math.abs(sx) < 1e-4 || Math.abs(sy) < 1e-4) return false;
+    if (Math.abs(sx) < 1e-4 || Math.abs(sy) < 1e-4) return null;
     ctx.save();
     if (layer.clip) applyClip(state, ctx, layer.clip, scope);
     move(ctx, x + num(p, 'dx', scope, 0), y + num(p, 'dy', scope, 0), num(p, 'rotate', scope, 0), num(p, 'skew', scope, 0), sx, sy);
     if (composite) {
       ctx.globalAlpha *= opacity;
       if (p.blend && p.blend !== 'normal') ctx.globalCompositeOperation = BLENDS[p.blend];
-      const filter = plain ? '' : filterOf(state, p, scope);
-      if (filter) ctx.filter = filter;
+      const filter = plain ? null : filterOf(state, p, scope);
+      if (filter && own()) return aside(ctx, filter, p.glow || p.shadow ? null : reach);
+      if (filter) ctx.filter = filterText(filter);
     }
-    return true;
+    return { ctx, end: () => ctx.restore() };
+  }
+
+  // Draws on a canvas of its own first, changes that one, then puts it in place.
+  // "reach" is how far the drawing goes from its middle, if that is known.
+  function aside(ctx, filter, reach) {
+    const { shrink, room } = planFor(filter);
+    const m = ctx.getTransform();
+    const { width, height } = ctx.canvas;
+    let [left, top, right, bottom] = [-room, -room, width + room, height + room];
+    if (reach) {
+      const [rx, ry] = [Math.abs(m.a) * reach[0] + Math.abs(m.c) * reach[1] + room + 2, Math.abs(m.b) * reach[0] + Math.abs(m.d) * reach[1] + room + 2];
+      [left, top] = [Math.floor(clamp(m.e - rx, left, right)), Math.floor(clamp(m.f - ry, top, bottom))];
+      [right, bottom] = [clamp(m.e + rx, left, right), clamp(m.f + ry, top, bottom)];
+    }
+    // A few sizes only, so that the canvases can be used again.
+    const size = (length) => { let n = 32; while (n < length / shrink) n *= 2; return Math.min(n, Math.ceil((Math.max(width, height) + 2 * room) / shrink)); };
+    const canvas = borrow(size(right - left), size(bottom - top));
+    const inner = canvas.getContext('2d');
+    inner.save();
+    inner.setTransform(m.a / shrink, m.b / shrink, m.c / shrink, m.d / shrink, (m.e - left) / shrink, (m.f - top) / shrink);
+    return {
+      ctx: inner,
+      end: () => {
+        inner.restore();
+        applyFilter(canvas, filter, shrink);
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.imageSmoothingEnabled = true;
+        ctx.drawImage(canvas, left, top, canvas.width * shrink, canvas.height * shrink);
+        ctx.restore();
+        giveBack(canvas);
+      },
+    };
+  }
+
+  // The same for a canvas that is already drawn.
+  function soften(canvas, filter) {
+    const { width, height } = canvas;
+    const { ctx, end } = aside(canvas.getContext('2d'), filter);
+    ctx.drawImage(canvas, 0, 0);
+    canvas.getContext('2d').clearRect(0, 0, width, height);
+    end();
   }
 
   function move(ctx, x, y, rotate, skew, sx, sy) {
@@ -191,16 +239,16 @@ export function createPainter(makeCanvas) {
   }
 
   function filterOf(state, p, scope) {
-    let out = '';
+    if (!p.blur && !p.bright && !p.contrast && !p.saturate && !p.hue) return null;
     const blur = clamp(num(p, 'blur', scope, 0), 0, Math.min(state.w, state.h) * 0.25);
-    if (blur > 0.05) out += `blur(${blur.toFixed(2)}px) `;
-    for (const [key, name, most] of [['bright', 'brightness', 6], ['contrast', 'contrast', 6], ['saturate', 'saturate', 6]]) {
-      const v = clamp(num(p, key, scope, 1), 0, most);
-      if (Math.abs(v - 1) > 0.004) out += `${name}(${v.toFixed(3)}) `;
+    const out = { blur: blur > 0.05 ? blur : 0, bright: 1, contrast: 1, saturate: 1, hue: 0 };
+    for (const key of ['bright', 'contrast', 'saturate']) {
+      const v = clamp(num(p, key, scope, 1), 0, 6);
+      if (Math.abs(v - 1) > 0.004) out[key] = v;
     }
     const hue = num(p, 'hue', scope, 0);
-    if (Math.abs(hue) > 0.2) out += `hue-rotate(${hue.toFixed(1)}deg) `;
-    return out.trim();
+    if (Math.abs(hue) > 0.2) out.hue = hue;
+    return out.blur || out.bright !== 1 || out.contrast !== 1 || out.saturate !== 1 || out.hue ? out : null;
   }
 
   // Runs "paint" once for each shadow or glow and once for the thing itself.
@@ -276,7 +324,7 @@ export function createPainter(makeCanvas) {
     ctx.clip();
   }
 
-  function drawShape(state, ctx, layer, scope) {
+  function drawShape(state, outside, layer, scope) {
     const p = layer.props;
     let [x, y] = [num(p, 'x', scope, 0), num(p, 'y', scope, 0)];
     let shape;
@@ -289,9 +337,12 @@ export function createPainter(makeCanvas) {
     const [from, to] = [num(p, 'trimStart', scope, 0), num(p, 'trimEnd', scope, 1)];
     const cut = from > 0 || to < 1;
     const lines = cut ? trim(shape.lines, from, to) : shape.lines;
-    if (!lines.length || !begin(state, ctx, layer, scope, x, y)) return;
-    countOne(state);
     const width = num(p, 'strokeWidth', scope, 0);
+    const reach = layer.draw === 'path' ? null : [shape.w / 2 + 2 * width, shape.h / 2 + 2 * width];
+    const place = lines.length && begin(state, outside, layer, scope, x, y, { reach });
+    if (!place) return;
+    const { ctx } = place;
+    countOne(state);
     withLight(state, ctx, p, scope, () => {
       if (p.fill) {
         if (shape.pie && cut) {
@@ -315,10 +366,10 @@ export function createPainter(makeCanvas) {
         ctx.stroke();
       }
     });
-    ctx.restore();
+    place.end();
   }
 
-  function drawText(state, ctx, layer, outer) {
+  function drawText(state, outside, layer, outer) {
     const block = blockScope(layer, outer);
     if (layer.repeat) { block.i = outer.i; block.n = outer.n; for (const [name, run] of layer.lets) block[name] = run(block); }
     const plan = plan_(state, layer, block);
@@ -337,7 +388,11 @@ export function createPainter(makeCanvas) {
       }
       for (const [name, run] of layer.lets) scope[name] = run(scope);
       if (layer.when && !(layer.when(scope) > 0)) return;
-      if (!begin(state, ctx, layer, scope, x + piece.x, y + piece.y)) return;
+      const edge = plan.size + 2 * num(p, 'strokeWidth', scope, 0);
+      const reach = p.plate ? null : [piece.w / 2 + edge, piece.h / 2 + edge];
+      const place = begin(state, outside, layer, scope, x + piece.x, y + piece.y, { reach });
+      if (!place) return;
+      const { ctx } = place;
       countOne(state);
       if (p.plate) {
         const q = p.plate;
@@ -368,11 +423,11 @@ export function createPainter(makeCanvas) {
           for (const row of rows) ctx.fillText(row.text, row.x, row.y);
         }
       });
-      ctx.restore();
+      place.end();
     });
   }
 
-  function drawFrame(state, ctx, layer, scope) {
+  function drawFrame(state, outside, layer, scope) {
     const p = layer.props;
     const source = state.moment.frames?.[p.of];
     if (!source) return;
@@ -386,7 +441,9 @@ export function createPainter(makeCanvas) {
     // darker without one: add some of it to itself, or put some black on it.
     const solid = !p.opacity && !p.blur && !p.contrast && !p.saturate && !p.hue && (!p.blend || p.blend === 'normal') && p.channel === 'all';
     const bright = solid ? clamp(num(p, 'bright', scope, 1), 0, 2) : 1;
-    if (!begin(state, ctx, layer, scope, x, y, { plain: solid })) return;
+    const place = begin(state, outside, layer, scope, x, y, { plain: solid });
+    if (!place) return;
+    const { ctx } = place;
     countOne(state);
     let image = source;
     const borrowed = [];
@@ -439,21 +496,23 @@ export function createPainter(makeCanvas) {
         }
       }
     }
-    ctx.restore();
+    place.end();
     borrowed.forEach(giveBack);
   }
 
-  function drawGrain(state, ctx, layer, scope) {
+  function drawGrain(state, outside, layer, scope) {
     const p = layer.props;
     const { w, h } = state;
-    if (!begin(state, ctx, layer, scope, 0, 0)) return;
+    const place = begin(state, outside, layer, scope, 0, 0);
+    if (!place) return;
+    const { ctx } = place;
     countOne(state);
     const tile = noiseTile();
     const size = 256 * clamp(p.size(scope), 0.5, 20);
     const seed = p.seed(scope);
     const [ox, oy] = [-rand(seed, 1) * size, -rand(seed, 2) * size];
     for (let x = ox; x < w; x += size) for (let y = oy; y < h; y += size) ctx.drawImage(tile, x, y, size, size);
-    ctx.restore();
+    place.end();
   }
 
   function drawGroup(state, ctx, layer, scope) {
@@ -485,7 +544,8 @@ export function createPainter(makeCanvas) {
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.globalAlpha *= opacity;
       if (p.blend && p.blend !== 'normal') ctx.globalCompositeOperation = BLENDS[p.blend];
-      if (filter) ctx.filter = filter;
+      if (filter && own()) soften(canvas, filter);
+      else if (filter) ctx.filter = filterText(filter);
       countOne(state);
       withLight(state, ctx, p, scope, () => ctx.drawImage(canvas, 0, 0));
       ctx.restore();

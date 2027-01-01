@@ -8,6 +8,7 @@ import { pages } from '../engine/text.js';
 import { likeness } from '../engine/likeness.js';
 import { starter } from '../engine/starters.js';
 import { tidy } from '../engine/tidy.js';
+import { createPainter } from '../engine/draw.js';
 import { KINDS } from '../engine/spec.js';
 import { createCanvas, painter } from '../lib/node-canvas.js';
 
@@ -187,4 +188,26 @@ test('letters stay whole in other scripts', () => {
   assert.equal(count('abc'), 3);
   assert.equal(count('e\u0301a'), 2); // é as two characters
   assert.equal(count('\u0633\u0644\u0627\u0645'), 1); // Arabic joins its letters, so the word moves as one
+});
+
+test('blur and colours look the same without the canvas\'s own filter', () => {
+  const own = createPainter(createCanvas, { ownFilter: true });
+  const { spice } = compileSpice({
+    name: 'Soft', kind: 'title', by: 'x', about: 'A soft box for this test.', seconds: 2, tags: ['soft', 'box'],
+    controls: { title: { type: 'text', default: 'Soft', label: 'Words' } },
+    layers: [
+      { draw: 'box', x: 'w/2', y: 'h/2', width: '60*u', height: '40*u', fill: '#e63322', blur: '4*u', bright: 1.2, contrast: 0.8, saturate: 0.5, hue: 60 },
+      { draw: 'text', text: '{title}', font: 'Poppins Black', size: '20*u', fill: '#ffffff', blur: '0.5*u', opacity: 'enter(0.2)' },
+    ],
+  });
+  const pictures = [painter, own].map((p) => {
+    const ctx = createCanvas(200, 200).getContext('2d');
+    ctx.fillStyle = '#123456';
+    ctx.fillRect(0, 0, 200, 200);
+    p.draw(ctx, spice, { t: 1, d: 2 });
+    return ctx.getImageData(0, 0, 200, 200).data;
+  });
+  let off = 0;
+  pictures[0].forEach((v, k) => { off += Math.abs(v - pictures[1][k]); });
+  assert.ok(off / pictures[0].length < 2, `${off / pictures[0].length} away on average`);
 });
